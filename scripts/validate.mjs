@@ -34,7 +34,7 @@ assert.ok(advanced.includes("const previous={...delta},next={...delta}"),"networ
 assert.ok(advanced.includes("-carbonCost-adaptCost-subsidyCost-reliefCost"),"policy profit deducts all policy costs");
 assert.ok(advanced.includes("show(\"policyCost\",number(carbonCost+adaptCost+subsidyCost+reliefCost))"),"displayed policy cost includes carbon costs");
 assert.ok(html.includes("규칙 기반 기후·경제 위험 진단"),"risk analysis is not mislabeled as AI");
-assert.ok(html.includes("국내 식량 공급의 수입 의존도와는 다른 참고 지표"),"food import indicator limitation is disclosed");
+assert.ok(html.includes("국내 식량 공급의 수입 의존도와는 다른 지표"),"food import indicator limitation is disclosed");
 console.log("Quality checks passed: JavaScript syntax, unique DOM ids, climate completeness, risk formulas, network propagation, policy accounting.");
 
 assert.ok(html.includes("const DATA_START='2015-01-01'"),"ERA5 preload begins in 2015");
