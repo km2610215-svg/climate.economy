@@ -19,25 +19,25 @@
 <section class="hero"><div class="eyebrow">GLOBAL CLIMATE DATA · INTEGRATED SCENARIO LAB</div><h1>실제 기후 데이터로 세계를 탐색하다</h1><p>실제 세계 지도 위에 ERA5 재분석 기온을 표시합니다. 월별 시간축으로 과거 기온 편차를 탐색하고, 데이터 출처와 계산 기준을 확인할 수 있습니다.</p></section>
 <section class="metrics">
 <div class="metric"><label>선택 월 표본 지점 평균 기온</label><strong id="meanTemp">불러오는 중</strong><span>세계 24개 표본 지점의 단순 평균 · 전 지구 면적 가중 평균 아님</span></div>
-<div class="metric"><label>1991~2020 기준 대비 평균 편차</label><strong id="meanAnomaly">—</strong><span>같은 달의 ERA5 30년 평균과 비교</span></div>
+<div class="metric"><label>2015~2024 기준 대비 평균 편차</label><strong id="meanAnomaly">—</strong><span>같은 달의 ERA5 2015~2024년 평균과 비교</span></div>
 <div class="metric"><label>자료 상태</label><strong id="dataState">연결 중</strong><span id="dataCoverage">ERA5 일평균 기온 자료 조회</span></div>
 </section>
 <div class="layout">
 <section class="panel map-panel">
-<div class="panel-head"><div><h2>세계 기온 편차 지도</h2><div class="sub">실제 지도 타일 · ERA5 표본 지점 자료 · 1991~2020 월별 기준값 대비</div></div><div class="map-head-right"><span class="tag" id="mapLayerTag">기온 편차</span><button class="action primary" id="migrationToggle" type="button" aria-pressed="true">↗ 이주 화살표 켜짐</button></div></div>
+<div class="panel-head"><div><h2>세계 기온 편차 지도</h2><div class="sub">실제 지도 타일 · ERA5 표본 지점 자료 · 2015~2024 월별 기준값 대비</div></div><div class="map-head-right"><span class="tag" id="mapLayerTag">기온 편차</span><button class="action primary" id="migrationToggle" type="button" aria-pressed="true">↗ 이주 화살표 켜짐</button></div></div>
 <div class="map-wrap"><div id="map" aria-label="실제 세계 지도와 ERA5 기온 표본 지점"></div><div class="map-caption" id="mapCaption">지도와 기후 데이터를 불러오고 있습니다.</div></div>
 <div class="legend"><span>기온 편차</span><span class="gradient"></span><span>낮음</span><span>기준 부근</span><span>높음</span><span>● 표본 지점을 클릭하면 상세값 표시</span></div>
 <div class="sub" style="padding:9px 2px 0">↗ 화살표: 출신국(유출지) → 거주국(유입지) · UN DESA 2024 국제이주민 재고 스냅샷 · 선의 굵기는 인구 규모에 비례</div>
-<div class="timeline"><div class="timeline-row"><div class="date-label" id="dateLabel">불러오는 중</div><input id="monthSlider" type="range" min="0" max="1" value="1" step="1" aria-label="시뮬레이션 월 선택"><div class="actions"><button class="action" id="prevBtn" aria-label="이전 달">◀</button><button class="action primary" id="playBtn">▶ 재생</button><button class="action" id="nextBtn" aria-label="다음 달">▶</button></div></div><div class="timeline-foot"><span>1940년 1월</span><span>월 단위 · 실제 자료가 있는 기간만 표시</span><span id="endLabel">최근 자료</span></div></div>
+<div class="timeline"><div class="timeline-row"><div class="date-label" id="dateLabel">불러오는 중</div><input id="monthSlider" type="range" min="0" max="1" value="1" step="1" aria-label="시뮬레이션 월 선택"><div class="actions"><button class="action" id="prevBtn" aria-label="이전 달">◀</button><button class="action primary" id="playBtn">▶ 재생</button><button class="action" id="nextBtn" aria-label="다음 달">▶</button></div></div><div class="timeline-foot"><span>2015년 1월</span><span>월 단위 · 실제 자료가 있는 기간만 표시</span><span id="endLabel">최근 자료</span></div></div>
 </section>
 <aside class="right-col">
 <section class="panel detail"><div class="sub">선택한 표본 지점</div><h3 id="placeName">세계 표본 지점</h3><div class="detail-value" id="pointTemp">—</div><div class="detail-meta" id="pointMeta">지도에서 점을 선택하세요.</div><div class="stat-grid"><div class="stat"><small>기준 평년 기온</small><b id="pointNormal">—</b></div><div class="stat"><small>평년 대비 편차</small><b id="pointAnomaly">—</b></div></div></section>
-<section class="panel"><div class="panel-head"><h2>데이터 출처와 방법</h2><span class="tag">실제 재분석 자료</span></div><div class="list"><div class="list-row"><b>기후 자료</b><span>ERA5 · Open-Meteo Archive API</span></div><div class="list-row"><b>변수</b><span>일평균 2m 기온</span></div><div class="list-row"><b>기준기간</b><span>1991~2020년</span></div><div class="list-row"><b>시간 처리</b><span>선택 월의 일별 값을 월평균</span></div><div class="list-row"><b>공간 처리</b><span>전 세계 24개 표본 좌표</span></div><div class="list-row"><b>단위</b><span>°C</span></div></div></section>
+<section class="panel"><div class="panel-head"><h2>데이터 출처와 방법</h2><span class="tag">실제 재분석 자료</span></div><div class="list"><div class="list-row"><b>기후 자료</b><span>ERA5 · Open-Meteo Archive API</span></div><div class="list-row"><b>변수</b><span>일평균 2m 기온</span></div><div class="list-row"><b>기준기간</b><span>2015~2024년</span></div><div class="list-row"><b>시간 처리</b><span>선택 월의 일별 값을 월평균</span></div><div class="list-row"><b>공간 처리</b><span>전 세계 24개 표본 좌표</span></div><div class="list-row"><b>단위</b><span>°C</span></div></div></section>
 <section class="panel"><div class="panel-head"><h2>다음 모델 단계</h2><span class="sub">실제 계산 전</span></div><div class="list"><div class="list-row"><b>홍수·가뭄·산불</b><span>자료·모델 연결 대기</span></div><div class="list-row"><b>인구 이동</b><span>이동량 계산 전</span></div><div class="list-row"><b>지역 경제</b><span>통계·모델 연결 대기</span></div><div class="list-row"><b>기업 경영</b><span>산업 모델 연결 대기</span></div></div></section>
 </aside>
 </div>
 <section class="lower">
-<div class="panel"><div class="panel-head"><h2>시간 해상도와 보간 원칙</h2><span class="sub">데이터 출처 구분</span></div><div class="sub">ERA5 일별 자료를 월평균으로 집계합니다. 슬라이더는 1개월씩 이동합니다. 누락된 관측값을 임의로 보간해 실측처럼 표시하지 않습니다. 월별 자료가 없으면 해당 월을 결측으로 표시합니다.</div></div>
+<div class="panel"><div class="panel-head"><h2>시간 해상도와 보간 원칙</h2><span class="sub">데이터 출처 구분</span></div><div class="sub">ERA5 일별 자료를 월평균으로 집계합니다. 슬라이더는 1개월씩 이동합니다. 누락된 관측값을 임의로 보간해 실측처럼 표시하지 않습니다. 첫 접속 때 2015년 이후 전체 기간을 순차 수집·저장하며, 슬라이더는 저장된 월별 자료만 조회합니다.</div></div>
 <div class="panel"><div class="panel-head"><h2>국제 이주 주요 경로</h2><span class="tag">2024년 재고</span></div><div class="list" id="migrationList"><div class="list-row"><b>화살표 데이터</b><span>20개 국가 간 경로</span></div><div class="list-row"><b>기준 시점</b><span>2024년 중반 · 국가 대표도시 연결</span></div><div class="list-row"><b>해석</b><span>누적 거주 재고</span></div></div><div class="sub" style="margin-top:10px">이 수치는 월별 신규 이동량이 아닌 누적 거주 인구를 나타냅니다. 2024년에 새로 이동한 사람 수가 아니라 출신국 밖에 거주하는 국제이주민의 누적 규모이며, 기후변화로 인한 이동만을 뜻하지 않습니다.</div></div>
 </section>
 
@@ -180,47 +180,86 @@ const migrationCorridors=[
 ];;
 const points=[
 {name:'밴쿠버',lat:49.2827,lon:-123.1207},{name:'뉴욕',lat:40.7128,lon:-74.0060},{name:'멕시코시티',lat:19.4326,lon:-99.1332},{name:'상파울루',lat:-23.5505,lon:-46.6333},
-{name:'런던',lat:51.5072,lon:-0.1276},{name:'파리',lat:48.8566,lon:2.3522},{name:'카이로',lat:30.0444,lon:31.2357},{name:'라고스',lat:6.5244,lon:3.3792},
-{name:'나이로비',lat:-1.2921,lon:36.8219},{name:'케이프타운',lat:-33.9249,lon:18.4241},{name:'모스크바',lat:55.7558,lon:37.6173},{name:'델리',lat:28.6139,lon:77.2090},
-{name:'다카',lat:23.8103,lon:90.4125},{name:'방콕',lat:13.7563,lon:100.5018},{name:'베이징',lat:39.9042,lon:116.4074},{name:'도쿄',lat:35.6762,lon:139.6503},
-{name:'서울',lat:37.5665,lon:126.9780},{name:'자카르타',lat:-6.2088,lon:106.8456},{name:'싱가포르',lat:1.3521,lon:103.8198},{name:'시드니',lat:-33.8688,lon:151.2093},
-{name:'멜버른',lat:-37.8136,lon:144.9631},{name:'오클랜드',lat:-36.8509,lon:174.7645},{name:'리마',lat:-12.0464,lon:-77.0428},{name:'리야드',lat:24.7136,lon:46.6753}
+{name:'런던',lat:51.5072,lon:-0.1276},{name:'카이로',lat:30.0444,lon:31.2357},{name:'나이로비',lat:-1.2921,lon:36.8219},{name:'모스크바',lat:55.7558,lon:37.6173},
+{name:'델리',lat:28.6139,lon:77.2090},{name:'베이징',lat:39.9042,lon:116.4074},{name:'도쿄',lat:35.6762,lon:139.6503},{name:'시드니',lat:-33.8688,lon:151.2093}
 ];
-const BASE_START='1991-01-01',BASE_END='2020-12-31';
+const DATA_START='2015-01-01',BASELINE_END_YEAR=2024;
 const now=new Date();const last=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-2,1));
-const minIndex=0,maxIndex=(last.getUTCFullYear()-1940)*12+last.getUTCMonth();
+const minIndex=0,maxIndex=(last.getUTCFullYear()-2015)*12+last.getUTCMonth();
 let selectedIndex=maxIndex,selectedPoint=0,playing=false,playTimer=null,map=null,baseline=null,monthCache=new Map(),features=[],requestSeq=0;
-function dateFromIndex(i){return new Date(Date.UTC(1940,0+i,1));}
+function dateFromIndex(i){return new Date(Date.UTC(2015,0+i,1));}
 function dateKey(i){const d=dateFromIndex(i);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0');}
 function fmtDate(i){const d=dateFromIndex(i);return d.getUTCFullYear()+'년 '+(d.getUTCMonth()+1)+'월';}
 function monthRange(i){const d=dateFromIndex(i),y=d.getUTCFullYear(),m=d.getUTCMonth();const start=y+'-'+String(m+1).padStart(2,'0')+'-01';const end=new Date(Date.UTC(y,m+1,0)).toISOString().slice(0,10);return [start,end];}
-function setStatus(s,err){$('connectionStatus').textContent=(err?'● ':'● ')+s;$('connectionStatus').style.color=err?'#ff9b8d':'#68e0c0';$('connectionStatus').style.borderColor=err?'#8a5149':'#35645b';}
+function setStatus(s,err){$('connectionStatus').textContent='● '+s;$('connectionStatus').style.color=err?'#ff9b8d':'#68e0c0';$('connectionStatus').style.borderColor=err?'#8a5149':'#35645b';}
 function notify(s){const el=$('toast');el.textContent=s;el.style.display='block';clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.style.display='none',2200);}
-function apiUrl(start,end){const lats=points.map(p=>p.lat).join(','),lons=points.map(p=>p.lon).join(',');return 'https://archive-api.open-meteo.com/v1/archive?latitude='+encodeURIComponent(lats)+'&longitude='+encodeURIComponent(lons)+'&start_date='+start+'&end_date='+end+'&daily=temperature_2m_mean&timezone=UTC&temperature_unit=celsius&models=era5';}
+function apiUrl(start,end,subset){const lats=subset.map(p=>p.lat).join(','),lons=subset.map(p=>p.lon).join(',');return 'https://archive-api.open-meteo.com/v1/archive?latitude='+encodeURIComponent(lats)+'&longitude='+encodeURIComponent(lons)+'&start_date='+start+'&end_date='+end+'&daily=temperature_2m_mean&timezone=UTC&temperature_unit=celsius&models=era5';}
 async function fetchJson(url){
-let lastError;
-for(let attempt=0;attempt<4;attempt++){
-try{
-const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),45000);
-let r;try{r=await fetch(url,{signal:controller.signal});}finally{clearTimeout(timeout);}
-if(r.ok)return await r.json();
-const retryable=[429,500,502,503,504].includes(r.status);
-if(!retryable||attempt===3)throw new Error('자료 서버 응답 '+r.status);
-const retryAfter=Number(r.headers.get('Retry-After'));
-const waitMs=Number.isFinite(retryAfter)&&retryAfter>0?Math.min(retryAfter*1000,30000):1500*Math.pow(2,attempt);
-setStatus('자료 서버 혼잡 · 재시도 '+(attempt+1)+'/3');await new Promise(resolve=>setTimeout(resolve,waitMs));
-}catch(e){lastError=e;if(e&&e.name==='AbortError'&&attempt<3){await new Promise(resolve=>setTimeout(resolve,1500*Math.pow(2,attempt)));continue;}if(attempt===3||!String(e&&e.message||'').includes('Failed to fetch'))throw e;}
-}
-throw lastError||new Error('자료 요청 재시도 실패');
+ let lastError;
+ for(let attempt=0;attempt<4;attempt++){
+  try{
+   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),60000);let r;
+   try{r=await fetch(url,{signal:controller.signal});}finally{clearTimeout(timeout);}
+   if(r.ok)return await r.json();
+   const retryable=[429,500,502,503,504].includes(r.status);
+   if(!retryable||attempt===3)throw new Error('자료 서버 응답 '+r.status);
+   const retryAfter=Number(r.headers.get('Retry-After'));
+   const waitMs=Number.isFinite(retryAfter)&&retryAfter>0?retryAfter*1000:65000*Math.pow(2,attempt);
+   setStatus('API 혼잡 · '+Math.ceil(waitMs/1000)+'초 후 재시도');await new Promise(resolve=>setTimeout(resolve,waitMs));
+  }catch(e){lastError=e;if(e&&e.name==='AbortError'&&attempt<3){await new Promise(resolve=>setTimeout(resolve,5000*Math.pow(2,attempt)));continue;}if(attempt===3||!String(e&&e.message||'').includes('Failed to fetch'))throw e;}
+ }
+ throw lastError||new Error('자료 요청 재시도 실패');
 }
 function asLocations(json){return Array.isArray(json)?json:[json];}
-function monthlyClimatology(locations){return locations.map(loc=>{const sums=Array(12).fill(0),counts=Array(12).fill(0);const times=loc.daily&&loc.daily.time||[],vals=loc.daily&&loc.daily.temperature_2m_mean||[];for(let i=0;i<times.length;i++){if(vals[i]===null||!Number.isFinite(vals[i]))continue;const m=Number(times[i].slice(5,7))-1;sums[m]+=vals[i];counts[m]++;}return sums.map((v,m)=>counts[m]?v/counts[m]:null);});}
-async function loadBaseline(){const cacheKey='ce_era5_baseline_v2';try{const saved=localStorage.getItem(cacheKey);if(saved){const parsed=JSON.parse(saved);if(parsed.length===points.length)return parsed;}}catch(e){}$('dataState').textContent='평년값 계산';$('dataCoverage').textContent='1991~2020년 ERA5 일자료 수집 중';const json=await fetchJson(apiUrl(BASE_START,BASE_END));const result=monthlyClimatology(asLocations(json));if(result.length!==points.length)throw new Error('평년 자료의 위치 수가 일치하지 않습니다.');baseline=result;try{localStorage.setItem(cacheKey,JSON.stringify(result));}catch(e){}return result;}
+function monthlyClimatology(locations){return locations.map(loc=>{const sums=Array(12).fill(0),counts=Array(12).fill(0),times=loc.daily?.time||[],vals=loc.daily?.temperature_2m_mean||[];for(let i=0;i<times.length;i++){const v=vals[i];if(!Number.isFinite(v))continue;const m=Number(times[i].slice(5,7))-1;sums[m]+=v;counts[m]++;}return sums.map((v,m)=>counts[m]?v/counts[m]:null);});}
 function setSourceData(data){if(!map||!map.getSource('era5-points'))return;const fc={type:'FeatureCollection',features:data.map((d,i)=>({type:'Feature',geometry:{type:'Point',coordinates:[points[i].lon,points[i].lat]},properties:{index:i,name:points[i].name,temp:d.temp,normal:d.normal,anomaly:d.anomaly}}))};map.getSource('era5-points').setData(fc);features=data;}
-function updatePointPanel(){const p=features[selectedPoint];if(!p){$('placeName').textContent='자료 없음';$('pointTemp').textContent='—';$('pointMeta').textContent='선택 월의 자료가 없습니다.';$('pointNormal').textContent='—';$('pointAnomaly').textContent='—';return;}$('placeName').textContent=points[selectedPoint].name;$('pointTemp').textContent=p.temp.toFixed(1)+'°C';$('pointMeta').textContent=fmtDate(selectedIndex)+' · ERA5 일평균 기온의 월평균';$('pointNormal').textContent=p.normal===null?'—':p.normal.toFixed(1)+'°C';$('pointAnomaly').textContent=p.anomaly===null?'—':(p.anomaly>0?'+':'')+p.anomaly.toFixed(1)+'°C';}
-async function loadMonth(i){const seq=++requestSeq;selectedIndex=Math.max(minIndex,Math.min(maxIndex,i));$('monthSlider').value=selectedIndex;$('dateLabel').textContent=fmtDate(selectedIndex);$('dataState').textContent='조회 중';$('dataCoverage').textContent=dateKey(selectedIndex)+' ERA5 일자료 요청';setStatus('ERA5 자료 조회 중');const key=dateKey(selectedIndex);let data=monthCache.get(key);if(!data){try{const saved=sessionStorage.getItem('ce_era5_v2_'+key);if(saved)data=JSON.parse(saved);}catch(e){}}
-if(!data){const [start,end]=monthRange(selectedIndex);const json=await fetchJson(apiUrl(start,end));const locations=asLocations(json);if(locations.length!==points.length)throw new Error('선택 월 자료의 위치 수가 일치하지 않습니다.');data=locations.map((loc,j)=>{const vals=loc.daily&&loc.daily.temperature_2m_mean||[];const valid=vals.filter(v=>Number.isFinite(v));const temp=valid.length?valid.reduce((a,b)=>a+b,0)/valid.length:null;const normal=baseline[j][dateFromIndex(selectedIndex).getUTCMonth()];return {temp,normal,anomaly:temp!==null&&normal!==null?temp-normal:null};});monthCache.set(key,data);try{sessionStorage.setItem('ce_era5_v2_'+key,JSON.stringify(data));}catch(e){}}
-if(seq!==requestSeq)return;setSourceData(data);const valid=data.filter(x=>x.temp!==null),withAnomaly=valid.filter(x=>x.anomaly!==null);if(!valid.length)throw new Error('이 달의 유효한 기온 자료가 없습니다.');const avg=valid.reduce((s,x)=>s+x.temp,0)/valid.length,anom=withAnomaly.length?withAnomaly.reduce((s,x)=>s+x.anomaly,0)/withAnomaly.length:null;$('meanTemp').textContent=avg.toFixed(1)+'°C';$('meanAnomaly').textContent=anom===null?'—':(anom>0?'+':'')+anom.toFixed(2)+'°C';$('dataState').textContent='정상 수신';$('dataCoverage').textContent=valid.length+'/'+points.length+'개 표본 지점';$('mapCaption').textContent=fmtDate(selectedIndex)+' · ERA5 월평균 기온 편차 · 표본 지점 '+valid.length+'/'+points.length;setStatus('실제 ERA5 자료 연결됨');updatePointPanel();}
+function updatePointPanel(){const p=features[selectedPoint];if(!p){$('placeName').textContent='자료 없음';$('pointTemp').textContent='—';$('pointMeta').textContent='선택 월의 자료가 없습니다.';$('pointNormal').textContent='—';$('pointAnomaly').textContent='—';return;}$('placeName').textContent=points[selectedPoint].name;$('pointTemp').textContent=p.temp===null?'자료 없음':p.temp.toFixed(1)+'°C';$('pointMeta').textContent=fmtDate(selectedIndex)+' · ERA5 일평균 기온의 월평균';$('pointNormal').textContent=p.normal===null?'—':p.normal.toFixed(1)+'°C';$('pointAnomaly').textContent=p.anomaly===null?'—':(p.anomaly>0?'+':'')+p.anomaly.toFixed(1)+'°C';}
+async function loadMonth(i){
+ const seq=++requestSeq;selectedIndex=Math.max(minIndex,Math.min(maxIndex,i));$('monthSlider').value=selectedIndex;$('dateLabel').textContent=fmtDate(selectedIndex);
+ const key=dateKey(selectedIndex),data=monthCache.get(key);
+ if(!data){$('dataState').textContent='자료 없음';$('dataCoverage').textContent=key+' 월 자료가 사전 수집 범위에 없습니다.';return;}
+ if(seq!==requestSeq)return;
+ setSourceData(data);const valid=data.filter(x=>Number.isFinite(x.temp)),withAnomaly=valid.filter(x=>Number.isFinite(x.anomaly));
+ if(!valid.length)throw new Error('이 달의 유효한 기온 자료가 없습니다.');
+ const avg=valid.reduce((sum,x)=>sum+x.temp,0)/valid.length,anom=withAnomaly.length?withAnomaly.reduce((sum,x)=>sum+x.anomaly,0)/withAnomaly.length:null;
+ $('meanTemp').textContent=avg.toFixed(1)+'°C';$('meanAnomaly').textContent=anom===null?'—':(anom>0?'+':'')+anom.toFixed(2)+'°C';
+ $('dataState').textContent='사전 수집 완료';$('dataCoverage').textContent=valid.length+'/'+points.length+'개 표본 지점 · 로컬 캐시';
+ $('mapCaption').textContent=fmtDate(selectedIndex)+' · ERA5 월평균 기온 편차 · 표본 지점 '+valid.length+'/'+points.length;
+ setStatus('2015년 이후 ERA5 자료 · 로컬 조회');updatePointPanel();
+}
+async function loadAllData(){
+ const cacheKey='ce_era5_all_2015_v1';
+ try{
+  const saved=localStorage.getItem(cacheKey);
+  if(saved){const parsed=JSON.parse(saved);if(parsed.version===1&&parsed.points===points.length&&parsed.baseline?.length===points.length&&Array.isArray(parsed.months)){baseline=parsed.baseline;monthCache=new Map(parsed.months);setStatus('저장된 ERA5 자료 사용');return;}}
+ }catch(e){console.warn('ERA5 캐시를 읽지 못했습니다.',e);}
+ const monthSums=points.map(()=>new Map()),climSums=points.map(()=>Array(12).fill(0)),climCounts=points.map(()=>Array(12).fill(0));
+ const chunks=[];for(let i=0;i<points.length;i+=2)chunks.push({start:i,items:points.slice(i,i+2)});
+ const endDate=last.toISOString().slice(0,10);
+ $('dataState').textContent='전체 자료 수집 중';$('dataCoverage').textContent='2015년 이후 · '+points.length+'개 지점 · '+chunks.length+'개 순차 요청';
+ for(let c=0;c<chunks.length;c++){
+  const chunk=chunks[c];setStatus('ERA5 전체 기간 수집 '+(c+1)+'/'+chunks.length);
+  const json=await fetchJson(apiUrl(DATA_START,endDate,chunk.items)),locations=asLocations(json);
+  if(locations.length!==chunk.items.length)throw new Error('ERA5 응답 지점 수가 요청과 일치하지 않습니다.');
+  locations.forEach((loc,localIndex)=>{
+   const pointIndex=chunk.start+localIndex,times=loc.daily?.time||[],values=loc.daily?.temperature_2m_mean||[];
+   for(let k=0;k<times.length;k++){
+    const value=values[k];if(!Number.isFinite(value))continue;
+    const date=times[k],key=date.slice(0,7),month=Number(date.slice(5,7))-1,year=Number(date.slice(0,4));
+    const agg=monthSums[pointIndex].get(key)||{sum:0,count:0};agg.sum+=value;agg.count++;monthSums[pointIndex].set(key,agg);
+    if(year<=BASELINE_END_YEAR){climSums[pointIndex][month]+=value;climCounts[pointIndex][month]++;}
+   }
+  });
+  if(c<chunks.length-1){setStatus('요청 한도 보호 · 다음 묶음 대기');await new Promise(resolve=>setTimeout(resolve,65000));}
+ }
+ baseline=climSums.map((s,j)=>s.map((v,m)=>climCounts[j][m]?v/climCounts[j][m]:null));
+ const monthKeys=[...new Set(monthSums.flatMap(m=>[...m.keys()]))].sort();
+ monthCache=new Map(monthKeys.map(key=>[key,monthSums.map((m,j)=>{const agg=m.get(key),month=Number(key.slice(5,7))-1,temp=agg&&agg.count?agg.sum/agg.count:null,normal=baseline[j][month];return {temp,normal,anomaly:temp!==null&&normal!==null?temp-normal:null};})]));
+ const payload={version:1,points:points.length,baseline,months:[...monthCache.entries()]};
+ try{localStorage.setItem(cacheKey,JSON.stringify(payload));setStatus('전체 자료 수집·브라우저 저장 완료');}
+ catch(e){setStatus('수집 완료 · 브라우저 저장 공간 부족',true);console.warn('ERA5 로컬 저장 실패:',e);}
+ $('dataState').textContent='전체 기간 수집 완료';$('dataCoverage').textContent=monthCache.size+'개월 · '+points.length+'개 지점 · 2015년 이후';
+}
 function initMap(){if(typeof maplibregl==='undefined')throw new Error('지도 라이브러리를 불러오지 못했습니다.');map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[15,18],zoom:1.15,minZoom:1,maxZoom:8,attributionControl:true});map.addControl(new maplibregl.NavigationControl({showCompass:true}),'top-right');map.on('load',()=>{map.addSource('era5-points',{type:'geojson',data:{type:'FeatureCollection',features:[]}});map.addLayer({id:'era5-points-circle',type:'circle',source:'era5-points',paint:{'circle-radius':['interpolate',['linear'],['zoom'],1,5,5,11],'circle-color':['case',['==',['get','anomaly'],null],'#71858a',['interpolate',['linear'],['get','anomaly'],-5,'#2166ac',-2,'#67a9cf',0,'#f7f7f7',2,'#fdae61',5,'#d7191c']],'circle-stroke-width':1.5,'circle-stroke-color':'#10232a','circle-opacity':0.9}});
 function buildCurvedRoute(from,to,index){
 const rad=Math.PI/180,lat1=from[1]*rad,lat2=to[1]*rad,lon1=from[0]*rad;
@@ -303,7 +342,7 @@ let debounce=null;$('monthSlider').addEventListener('input',()=>{requestSeq++;se
 $('prevBtn').addEventListener('click',()=>loadMonth(selectedIndex-1).catch(showError));$('nextBtn').addEventListener('click',()=>loadMonth(selectedIndex+1).catch(showError));
 $('playBtn').addEventListener('click',()=>{playing=!playing;$('playBtn').textContent=playing?'Ⅱ 일시정지':'▶ 재생';if(playing){playTimer=setInterval(()=>{if(selectedIndex>=maxIndex){playing=false;clearInterval(playTimer);$('playBtn').textContent='▶ 재생';return;}loadMonth(selectedIndex+1).catch(showError);},2200);}else clearInterval(playTimer);});
 function showError(e){console.error(e);$('dataState').textContent='자료 오류';$('dataCoverage').textContent=e&&e.message?e.message:'알 수 없는 오류';$('dataCoverage').classList.add('error');setStatus('데이터 연결 오류',true);$('mapCaption').textContent='자료를 불러오지 못했습니다. 잠시 후 다시 시도하세요.';notify('데이터 오류: '+(e&&e.message?e.message:'요청 실패'));}
-async function start(){try{initMap();baseline=await loadBaseline();await loadMonth(selectedIndex);}catch(e){showError(e);}}
+async function start(){try{initMap();await loadAllData();await loadMonth(selectedIndex);}catch(e){showError(e);}}
 start();
 })();
 </script>
