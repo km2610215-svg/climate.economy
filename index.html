@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071820">
+<meta name="description" content="실제 ERA5 기후 재분석 자료와 세계 지도를 이용한 기후·경제 분석 기반">
+<title>기후와 경제 | Climate Economy</title>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071820;--panel:#0d2530;--line:#23434d;--text:#e8f2f1;--muted:#91a9aa;--mint:#68e0c0;--blue:#61b9dc;--orange:#ffad69;--red:#ff7474}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#173c46 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 Inter,Pretendard,"Noto Sans KR",system-ui,sans-serif}button,input{font:inherit}button{cursor:pointer}.shell{max-width:1600px;margin:auto;padding:22px 28px 40px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#75e5c5,#2789a0);display:grid;place-items:center;color:#05232b;font-size:20px;font-weight:900}.brand strong{font-size:17px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.4px}.status{font-size:11px;padding:5px 10px;border:1px solid #35645b;border-radius:20px;color:var(--mint)}.hero{padding:26px 0 20px}.eyebrow{color:var(--mint);font-size:11px;font-weight:700;letter-spacing:1.7px}.hero h1{font-size:clamp(24px,3vw,36px);line-height:1.2;letter-spacing:-1px;margin:7px 0}.hero p{margin:0;color:var(--muted);max-width:800px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}.metric,.panel{background:linear-gradient(145deg,rgba(17,47,58,.96),rgba(10,31,41,.96));border:1px solid var(--line);border-radius:14px}.metric{padding:14px 17px}.metric label{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:23px;margin:5px 0}.metric span{font-size:10px;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(290px,.8fr);gap:14px}.panel{padding:17px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.panel-head h2{font-size:14px;margin:0}.sub{color:var(--muted);font-size:11px}.map-panel{min-height:500px}.map-head-right{display:flex;align-items:center;gap:8px}.tag{font-size:10px;padding:5px 8px;border-radius:6px;background:#163d3c;color:#a5f0d8;border:1px solid #32695e}.map-wrap{position:relative;overflow:hidden;border-radius:10px;background:#102a34;height:430px;border:1px solid #24434d}#map{width:100%;height:100%}.map-caption{position:absolute;left:10px;bottom:10px;pointer-events:none;color:#d1e4df;font-size:10px;background:#071b25df;padding:6px 9px;border-radius:6px;max-width:80%}.legend{display:flex;gap:15px;flex-wrap:wrap;padding-top:10px;color:var(--muted);font-size:10px}.gradient{display:inline-block;width:100px;height:8px;border-radius:10px;background:linear-gradient(90deg,#2166ac,#67a9cf,#f7f7f7,#fdae61,#d7191c);vertical-align:middle;margin:0 6px}.timeline{margin-top:15px;padding:13px;background:#0a2029;border:1px solid #1c3b45;border-radius:10px}.timeline-row{display:flex;align-items:center;gap:12px}.date-label{font-size:19px;font-weight:750;min-width:105px}.timeline input{width:100%;accent-color:var(--mint)}.actions{display:flex;gap:6px}.action{border:1px solid #35636a;background:#123b43;color:var(--mint);padding:7px 10px;border-radius:8px;font-size:11px;white-space:nowrap}.action.primary{background:var(--mint);color:#06252a;border-color:var(--mint);font-weight:700}.timeline-foot{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:7px}.right-col{display:grid;gap:14px;align-content:start}.detail h3{font-size:16px;margin:2px 0 5px}.detail-value{font-size:28px;font-weight:750;margin:12px 0 2px}.detail-meta{font-size:11px;color:var(--muted)}.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}.stat{background:#0a2029;border:1px solid #1c3b45;padding:10px;border-radius:9px}.stat small{color:var(--muted);display:block;font-size:10px}.stat b{font-size:15px;display:block;margin-top:4px}.list{display:grid;gap:10px}.list-row{display:flex;justify-content:space-between;gap:12px;font-size:11px;border-bottom:1px solid #1d3b44;padding-bottom:9px}.list-row:last-child{border:0;padding:0}.list-row span{color:var(--muted)}.lower{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.lower .panel{min-height:155px}.notice{margin-top:14px;border:1px solid #4d4a35;background:#27291f;color:#d5cda2;padding:11px 13px;border-radius:9px;font-size:10px}.notice strong{color:#f1e6b5}.error{color:#ff9b8d}.footer{display:flex;justify-content:space-between;gap:12px;color:#718b8e;font-size:10px;padding:18px 2px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#d7fff1;color:#082b2a;padding:10px 16px;border-radius:9px;font-size:12px;display:none;z-index:10}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.map-wrap{height:390px}}@media(max-width:600px){.shell{padding:14px}.metrics{grid-template-columns:1fr}.metric strong{font-size:20px}.map-wrap{height:310px}.lower{grid-template-columns:1fr}.panel{padding:13px}.timeline-row{flex-wrap:wrap}.date-label{min-width:95px}.actions{margin-left:auto}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="topbar"><div class="brand"><div class="logo">↗</div><div><strong>기후와 경제</strong><small>CLIMATE × ECONOMY · DATA FOUNDATION</small></div></div><span class="status" id="connectionStatus">● 데이터 연결 준비 중</span></header>
+<section class="hero"><div class="eyebrow">GLOBAL CLIMATE DATA · INTEGRATED SCENARIO LAB</div><h1>실제 기후 데이터로 세계를 탐색하다</h1><p>실제 세계 지도 위에 ERA5 재분석 기온을 표시합니다. 월별 시간축으로 과거 기온 편차를 탐색하고, 데이터 출처와 계산 기준을 확인할 수 있습니다.</p></section>
+<section class="metrics">
+<div class="metric"><label>선택 월 표본 지점 평균 기온</label><strong id="meanTemp">불러오는 중</strong><span>세계 24개 표본 지점의 단순 평균 · 전 지구 면적 가중 평균 아님</span></div>
+<div class="metric"><label>1991~2020 기준 대비 평균 편차</label><strong id="meanAnomaly">—</strong><span>같은 달의 ERA5 30년 평균과 비교</span></div>
+<div class="metric"><label>자료 상태</label><strong id="dataState">연결 중</strong><span id="dataCoverage">ERA5 일평균 기온 자료 조회</span></div>
+</section>
+<div class="layout">
+<section class="panel map-panel">
+<div class="panel-head"><div><h2>세계 기온 편차 지도</h2><div class="sub">실제 지도 타일 · ERA5 표본 지점 자료 · 1991~2020 월별 기준값 대비</div></div><div class="map-head-right"><span class="tag" id="mapLayerTag">기온 편차</span><button class="action primary" id="migrationToggle" type="button" aria-pressed="true">↗ 이주 화살표 켜짐</button></div></div>
+<div class="map-wrap"><div id="map" aria-label="실제 세계 지도와 ERA5 기온 표본 지점"></div><div class="map-caption" id="mapCaption">지도와 기후 데이터를 불러오고 있습니다.</div></div>
+<div class="legend"><span>기온 편차</span><span class="gradient"></span><span>낮음</span><span>기준 부근</span><span>높음</span><span>● 표본 지점을 클릭하면 상세값 표시</span></div>
+<div class="sub" style="padding:9px 2px 0">↗ 화살표: 출신국(유출지) → 거주국(유입지) · UN DESA 2024 국제이주민 재고 스냅샷 · 선의 굵기는 인구 규모에 비례</div>
+<div class="timeline"><div class="timeline-row"><div class="date-label" id="dateLabel">불러오는 중</div><input id="monthSlider" type="range" min="0" max="1" value="1" step="1" aria-label="시뮬레이션 월 선택"><div class="actions"><button class="action" id="prevBtn" aria-label="이전 달">◀</button><button class="action primary" id="playBtn">▶ 재생</button><button class="action" id="nextBtn" aria-label="다음 달">▶</button></div></div><div class="timeline-foot"><span>1940년 1월</span><span>월 단위 · 실제 자료가 있는 기간만 표시</span><span id="endLabel">최근 자료</span></div></div>
+</section>
+<aside class="right-col">
+<section class="panel detail"><div class="sub">선택한 표본 지점</div><h3 id="placeName">세계 표본 지점</h3><div class="detail-value" id="pointTemp">—</div><div class="detail-meta" id="pointMeta">지도에서 점을 선택하세요.</div><div class="stat-grid"><div class="stat"><small>기준 평년 기온</small><b id="pointNormal">—</b></div><div class="stat"><small>평년 대비 편차</small><b id="pointAnomaly">—</b></div></div></section>
+<section class="panel"><div class="panel-head"><h2>데이터 출처와 방법</h2><span class="tag">실제 재분석 자료</span></div><div class="list"><div class="list-row"><b>기후 자료</b><span>ERA5 · Open-Meteo Archive API</span></div><div class="list-row"><b>변수</b><span>일평균 2m 기온</span></div><div class="list-row"><b>기준기간</b><span>1991~2020년</span></div><div class="list-row"><b>시간 처리</b><span>선택 월의 일별 값을 월평균</span></div><div class="list-row"><b>공간 처리</b><span>전 세계 24개 표본 좌표</span></div><div class="list-row"><b>단위</b><span>°C</span></div></div></section>
+<section class="panel"><div class="panel-head"><h2>다음 모델 단계</h2><span class="sub">실제 계산 전</span></div><div class="list"><div class="list-row"><b>홍수·가뭄·산불</b><span>자료·모델 연결 대기</span></div><div class="list-row"><b>인구 이동</b><span>이동량 계산 전</span></div><div class="list-row"><b>지역 경제</b><span>통계·모델 연결 대기</span></div><div class="list-row"><b>기업 경영</b><span>산업 모델 연결 대기</span></div></div></section>
+</aside>
+</div>
+<section class="lower">
+<div class="panel"><div class="panel-head"><h2>시간 해상도와 보간 원칙</h2><span class="sub">데이터 출처 구분</span></div><div class="sub">ERA5 일별 자료를 월평균으로 집계합니다. 슬라이더는 1개월씩 이동합니다. 누락된 관측값을 임의로 보간해 실측처럼 표시하지 않습니다. 월별 자료가 없으면 해당 월을 결측으로 표시합니다.</div></div>
+<div class="panel"><div class="panel-head"><h2>국제 이주 주요 경로</h2><span class="tag">2024년 재고</span></div><div class="list" id="migrationList"><div class="list-row"><b>화살표 데이터</b><span>20개 국가 간 경로</span></div><div class="list-row"><b>기준 시점</b><span>2024년 중반 · 국가 대표도시 연결</span></div><div class="list-row"><b>해석</b><span>누적 거주 재고</span></div></div><div class="sub" style="margin-top:10px">이 수치는 월별 신규 이동량이 아닌 누적 거주 인구를 나타냅니다. 2024년에 새로 이동한 사람 수가 아니라 출신국 밖에 거주하는 국제이주민의 누적 규모이며, 기후변화로 인한 이동만을 뜻하지 않습니다.</div></div>
+</section>
+
+<section class="panel" id="systemsLab" style="margin-top:14px">
+ <div class="panel-head"><div><h2>실제 기후·재난·인구·경제 데이터</h2><div class="sub">Open-Meteo 기후 재분석 + World Bank 국가 통계</div></div><span class="tag">실데이터 조회</span></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+  <label class="stat" style="min-width:180px">분석 국가<select id="sysCountry" style="display:block;width:100%;margin-top:6px;background:#102d37;color:var(--text);border:1px solid var(--line);padding:8px;border-radius:7px">
+   <option value="KOR">대한민국</option><option value="USA">미국</option><option value="CHN">중국</option><option value="IND">인도</option><option value="JPN">일본</option><option value="DEU">독일</option><option value="BRA">브라질</option><option value="AUS">호주</option><option value="ZAF">남아프리카공화국</option><option value="NGA">나이지리아</option>
+  </select></label>
+  <label class="stat" style="min-width:140px">기후 분석 연도<select id="sysYear" style="display:block;width:100%;margin-top:6px;background:#102d37;color:var(--text);border:1px solid var(--line);padding:8px;border-radius:7px">
+   <option>2015</option><option>2016</option><option>2017</option><option>2018</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option selected>2024</option>
+  </select></label>
+  <button class="action primary" id="loadSystems" type="button">데이터 불러오기</button><span class="sub" id="systemsStatus" role="status">국가와 연도를 선택하고 조회하세요.</span>
+ </div>
+ <div class="stat-grid" style="grid-template-columns:repeat(auto-fit,minmax(155px,1fr));margin-top:14px">
+  <div class="stat"><small>폭염일수 (일 최고기온 ≥ 35°C)</small><b id="sysHeat">—</b></div>
+  <div class="stat"><small>연 강수량</small><b id="sysRain">—</b></div>
+  <div class="stat"><small>강수량 편차 (1991~2020 평균 대비)</small><b id="sysRainAnom">—</b></div>
+  <div class="stat"><small>최장 연속 건조일 (강수량 &lt; 1mm)</small><b id="sysDry">—</b></div>
+  <div class="stat"><small>극한 강수일 (기준기간 95백분위 초과)</small><b id="sysFlood">—</b></div>
+  <div class="stat"><small>인구</small><b id="sysPop">—</b></div>
+  <div class="stat"><small>GDP (현재 US$)</small><b id="sysGdp">—</b></div>
+  <div class="stat"><small>GDP 성장률</small><b id="sysGrowth">—</b></div>
+  <div class="stat"><small>실업률</small><b id="sysUnemp">—</b></div>
+  <div class="stat"><small>국제 순이주 (5년 추정)</small><b id="sysNetMig">—</b></div>
+  <div class="stat"><small>국내 이동 압력 지수</small><b id="sysInternal">—</b></div>
+  <div class="stat"><small>국제 이동 압력 지수</small><b id="sysExternal">—</b></div>
+ </div>
+ <div class="notice"><strong>자료 해석:</strong> 기후 값은 선택한 국가의 대표 도시 한 지점 자료이며 국가 전체 평균이 아닙니다. 폭염은 고정 35°C 기준, 가뭄은 연속 무강수일, 홍수 위험은 기준기간 일강수량 95백분위 초과일을 사용한 간이 지표입니다. 홍수 발생·침수 면적·피해액을 직접 관측한 값은 아닙니다. World Bank의 국제 순이주는 5년 단위 추정치이며, 국내 이주 압력은 기후 위험 지표를 조합한 교육용 지수이지 실제 이동 인원이나 관측된 국내 이동량이 아닙니다. 경제 통계는 지표별 최신 공표 연도가 서로 다를 수 있습니다.</div>
+</section>
+<section class="panel" id="advancedLab" style="margin-top:14px">
+ <div class="panel-head"><div><h2>농업·기업·공급망·미래 기후·정책 통합 실험실</h2><div class="sub">국가 통계 + CMIP6 기후 전망 + 명시적 가정 기반 경제 모형</div></div><span class="tag">확장 시뮬레이터</span></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+  <label class="stat" style="min-width:190px">분석 국가<select id="advCountry" style="display:block;width:100%;margin-top:6px;background:#102d37;color:var(--text);border:1px solid var(--line);padding:8px;border-radius:7px">
+   <option value="KOR" selected>대한민국 · 서울</option><option value="USA">미국 · 워싱턴</option><option value="CHN">중국 · 베이징</option><option value="IND">인도 · 뉴델리</option><option value="JPN">일본 · 도쿄</option><option value="DEU">독일 · 베를린</option><option value="BRA">브라질 · 상파울루</option><option value="AUS">호주 · 시드니</option><option value="ZAF">남아프리카공화국 · 프리토리아</option><option value="NGA">나이지리아 · 라고스</option>
+  </select></label>
+  <label class="stat" style="min-width:190px">CMIP6 다운스케일 모델<select id="advModel" style="display:block;width:100%;margin-top:6px;background:#102d37;color:var(--text);border:1px solid var(--line);padding:8px;border-radius:7px">
+   <option value="MRI_AGCM3_2_S" selected>MRI-AGCM3-2-S · 일본</option><option value="EC_Earth3P_HR">EC-Earth3P-HR · 유럽</option><option value="CMCC_CM2_VHR4">CMCC-CM2-VHR4 · 이탈리아</option><option value="FGOALS_f3_H">FGOALS-f3-H · 중국</option><option value="HiRAM_SIT_HR">HiRAM-SIT-HR · 대만</option><option value="MPI_ESM1_2_XR">MPI-ESM1-2-XR · 독일</option><option value="NICAM16_8S">NICAM16-8S · 일본</option>
+  </select></label>
+  <button class="action primary" id="loadAdvanced" type="button">국가 통계·미래 기후 불러오기</button><span class="sub" id="advStatus" role="status">조회 버튼을 눌러 분석을 시작하세요.</span>
+ </div>
+ <div class="stat-grid" style="grid-template-columns:repeat(auto-fit,minmax(155px,1fr));margin-top:14px">
+  <div class="stat"><small>곡물 수확량 (kg/ha)</small><b id="advYield">—</b></div><div class="stat"><small>농업 부가가치 (% GDP)</small><b id="advAgShare">—</b></div><div class="stat"><small>식량 생산 지수</small><b id="advFoodIndex">—</b></div><div class="stat"><small>식량 수입 비중 (% 상품 수입)</small><b id="advFoodImport">—</b></div><div class="stat"><small>무역 개방도 (% GDP)</small><b id="advTrade">—</b></div><div class="stat"><small>모델 기준기간 폭염일수 (일/년)</small><b id="advHeatBase">—</b></div><div class="stat"><small>2031~2050 폭염일수 (일/년)</small><b id="advHeatFuture">—</b></div><div class="stat"><small>평균기온 변화 (2031~2050)</small><b id="advTempChange">—</b></div><div class="stat"><small>연 강수량 변화율</small><b id="advRainChange">—</b></div>
+ </div>
+ <div class="notice"><strong>기후 전망 해석:</strong> Open-Meteo Climate API의 CMIP6 기반 다운스케일 일별 모델 자료를 사용합니다. 1995~2014와 2031~2050을 같은 모델 안에서 비교합니다. 이 API의 고해상도 모델은 2050년까지 제공되며 SSP별 시나리오를 선택하는 구조가 아닙니다. 2050년 이후나 SSP1-2.6 대 SSP5-8.5 비교로 해석하지 마세요. 여러 모델을 바꿔 결과 민감도를 확인해야 합니다.</div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px">
+  <div class="stat"><h3 style="margin:0 0 8px;font-size:13px">농업·식량 위험 실험</h3><label>기후 민감도 <b id="cropSensitivityValue">50%</b><input id="cropSensitivity" type="range" min="0" max="100" value="50" style="display:block;width:100%"></label><label style="display:block;margin-top:9px">식량 수입 의존 가정 <b id="foodImportValue">50%</b><input id="foodImportDependence" type="range" min="0" max="100" value="50" style="display:block;width:100%"></label><div class="sub" style="margin-top:8px">기후 변화와 수입 취약성을 결합한 식량 위험 지수</div><b id="foodRiskResult" style="font-size:22px">—</b></div>
+  <div class="stat"><h3 style="margin:0 0 8px;font-size:13px">기업 경영 실험</h3><label>연 매출 (백만 US$)<input id="companyRevenue" type="number" min="1" max="1000000" value="100" style="display:block;width:100%;margin-top:5px;background:#102d37;color:var(--text);border:1px solid var(--line);padding:7px;border-radius:7px"></label><label style="display:block;margin-top:8px">에너지 비용 비중 <b id="energyShareValue">15%</b><input id="energyShare" type="range" min="0" max="60" value="15" style="display:block;width:100%"></label><label style="display:block;margin-top:8px">기후재난 생산 차질 <b id="downtimeValue">5%</b><input id="downtimeShare" type="range" min="0" max="50" value="5" style="display:block;width:100%"></label><div class="sub" style="margin-top:8px">가상 기업의 매출·비용·영업이익 충격</div><b id="companyResult" style="font-size:18px">—</b></div>
+  <div class="stat"><h3 style="margin:0 0 8px;font-size:13px">국제 공급망 실험</h3><label>핵심 공급국 집중도 <b id="supplierValue">60%</b><input id="supplierConcentration" type="range" min="0" max="100" value="60" style="display:block;width:100%"></label><label style="display:block;margin-top:8px">대체 조달 가능성 <b id="substitutionValue">40%</b><input id="substitutionCapacity" type="range" min="0" max="100" value="40" style="display:block;width:100%"></label><div class="sub" style="margin-top:8px">무역 개방도·공급국 집중도·기후 충격을 조합</div><b id="supplyRiskResult" style="font-size:22px">—</b></div>
+ </div>
+ <div class="stat" style="margin-top:12px">
+  <h3 style="margin:0 0 10px;font-size:13px">정책 조합 및 효과 비교</h3>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+   <label>탄소세 (US$/tCO₂) <b id="carbonTaxValue">50</b><input id="carbonTax" type="range" min="0" max="200" value="50" style="display:block;width:100%"></label>
+   <label>기후 적응 투자 (% 매출) <b id="adaptInvestValue">5%</b><input id="adaptInvest" type="range" min="0" max="20" value="5" style="display:block;width:100%"></label>
+   <label>농업 보조금 (% 생산비) <b id="farmSupportValue">10%</b><input id="farmSupport" type="range" min="0" max="40" value="10" style="display:block;width:100%"></label>
+   <label>재난 복구 지원 (% 손실 보전) <b id="reliefValue">20%</b><input id="reliefSupport" type="range" min="0" max="100" value="20" style="display:block;width:100%"></label>
+  </div>
+  <div class="stat-grid" style="grid-template-columns:repeat(auto-fit,minmax(155px,1fr));margin-top:12px">
+   <div class="stat"><small>정책 전 기업 영업이익 (백만 US$)</small><b id="policyProfitBefore">—</b></div><div class="stat"><small>정책 후 기업 영업이익 (백만 US$)</small><b id="policyProfitAfter">—</b></div><div class="stat"><small>정책 후 농업 위험 지수</small><b id="policyFoodRisk">—</b></div><div class="stat"><small>정책 후 공급망 위험 지수</small><b id="policySupplyRisk">—</b></div><div class="stat"><small>정책 비용 (백만 US$)</small><b id="policyCost">—</b></div>
+  </div>
+  <div class="actions" style="margin-top:12px"><button class="action primary" id="runPolicy" type="button">정책 효과 계산</button><button class="action" id="resetPolicy" type="button">정책 초기화</button></div>
+ </div>
+ <div class="notice"><strong>모형 한계:</strong> 농업·식량 위험은 국가 단위 실측 수확량을 예측하는 작물생육모형이 아닙니다. 기업은 사용자가 입력한 가상 기업이며 실제 기업 자료가 아닙니다. 국제 공급망 위험은 양자간 실제 무역 흐름망이 아니라 국가 무역 개방도와 사용자가 설정한 공급국 집중도에 기반한 시나리오 지수입니다. 정책 효과는 가정한 계수로 계산하며 정책의 실제 인과효과·재정승수·탄소감축량을 보장하지 않습니다.</div>
+ <div class="sub" style="margin-top:10px">데이터 출처: <a href="https://open-meteo.com/en/docs/climate-api" target="_blank" rel="noopener" style="color:var(--mint)">Open-Meteo Climate API / CMIP6</a> · <a href="https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation" target="_blank" rel="noopener" style="color:var(--mint)">World Bank Indicators API</a>. CMIP6 자료의 출처와 Open-Meteo를 명시합니다.</div>
+</section>
+
+<section class="panel" id="networkAiLab" style="margin-top:14px">
+ <div class="panel-head"><div><h2>국가 간 경제·기후 영향 네트워크</h2><div class="sub">기후 충격의 국경 간 전파 · 식량·무역·공급망 위험 분석</div></div><span class="tag">연결 영향 모형</span></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+  <label class="stat">충격 발생 국가<select id="networkOrigin" style="display:block;width:100%;margin-top:6px;background:#102d37;color:var(--text);border:1px solid var(--line);padding:8px;border-radius:7px"><option value="KOR">대한민국</option><option value="USA">미국</option><option value="CHN">중국</option><option value="IND">인도</option><option value="JPN">일본</option><option value="DEU">독일</option><option value="BRA">브라질</option><option value="AUS">호주</option><option value="ZAF">남아프리카공화국</option><option value="NGA">나이지리아</option></select></label>
+  <label class="stat">초기 충격 강도 <b id="networkShockValue">70%</b><input id="networkShock" type="range" min="10" max="100" value="70" style="display:block;width:170px"></label>
+  <button class="action primary" id="runNetwork" type="button">국가 간 파급효과 계산</button><span class="sub" id="networkStatus" role="status">충격 국가를 선택하고 계산하세요.</span>
+ </div>
+ <div id="networkGraph" style="margin-top:12px;min-height:260px;background:#091e27;border:1px solid var(--line);border-radius:10px;padding:8px;overflow:hidden"></div>
+ <div class="stat-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:12px"><div class="stat"><small>직접 충격 국가 위험</small><b id="networkDirect">—</b></div><div class="stat"><small>연쇄 파급 평균 위험</small><b id="networkSpillover">—</b></div><div class="stat"><small>고위험 연결 국가</small><b id="networkHigh">—</b></div><div class="stat"><small>네트워크 총 위험 지수</small><b id="networkTotal">—</b></div></div>
+ <div class="notice"><strong>네트워크 데이터 한계:</strong> 현재 국가별 초기 노출 점수·연결선·가중치는 실제 양자 무역액이나 공식 통계를 직접 조회한 값이 아니라, 교육용 가정값입니다. 실제 수출입 흐름이나 특정 기업 공급업체 관계로 해석하면 안 됩니다. 후속 단계에서 UN Comtrade 또는 OECD ICIO의 양자 무역·산업연관 데이터를 연결해야 합니다.</div>
+</section>
+<section class="panel" id="aiRiskLab" style="margin-top:14px">
+ <div class="panel-head"><div><h2>AI 기반 위험 분석 및 조기경보</h2><div class="sub">설명 가능한 위험 요인 점수화 · 취약성 순위 · 정책 권고</div></div><span class="tag">분석 엔진 MVP</span></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end"><label class="stat">분석 국가<select id="aiCountry" style="display:block;width:100%;margin-top:6px;background:#102d37;color:var(--text);border:1px solid var(--line);padding:8px;border-radius:7px"><option value="KOR">대한민국</option><option value="USA">미국</option><option value="CHN">중국</option><option value="IND">인도</option><option value="JPN">일본</option><option value="DEU">독일</option><option value="BRA">브라질</option><option value="AUS">호주</option><option value="ZAF">남아프리카공화국</option><option value="NGA">나이지리아</option></select></label><button class="action primary" id="runAiRisk" type="button">위험 분석 실행</button><span class="sub" id="aiStatus" role="status">기후·경제 데이터 조회 후 분석할 수 있습니다.</span></div>
+ <div class="stat-grid" style="grid-template-columns:repeat(auto-fit,minmax(155px,1fr));margin-top:12px"><div class="stat"><small>종합 위험 점수</small><b id="aiOverall">—</b></div><div class="stat"><small>기후 물리 위험</small><b id="aiClimate">—</b></div><div class="stat"><small>식량 안보 위험</small><b id="aiFood">—</b></div><div class="stat"><small>공급망 위험</small><b id="aiSupply">—</b></div><div class="stat"><small>기업 운영 위험</small><b id="aiBusiness">—</b></div></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px"><div class="stat"><h3 style="font-size:13px;margin:0 0 8px">주요 위험 요인</h3><div id="aiDrivers" class="list"><div class="sub">분석 대기 중</div></div></div><div class="stat"><h3 style="font-size:13px;margin:0 0 8px">권고 대응</h3><div id="aiRecommendations" class="list"><div class="sub">분석 대기 중</div></div></div></div>
+ <div class="notice"><strong>AI 관련 정확한 설명:</strong> 현재 버전은 대규모 언어모델이나 학습된 머신러닝 예측기가 아니라, 입력된 통계와 기후 시나리오를 가중합산하는 설명 가능한 규칙 기반 분석 엔진입니다. 위험 점수는 확률이나 실제 재난 발생 예측이 아닙니다. 추후 실제 AI 예측으로 발전시키려면 학습 데이터, 과거 재난 라벨, 훈련·검증 분리, 성능 평가와 편향 검증이 필요합니다.</div>
+</section>
+<section class="panel" id="longHorizonLab" style="margin-top:14px">
+ <div class="panel-head"><div><h2>현재부터 2100년까지 장기 기후 전망</h2><div class="sub">SSP 배출경로별 전 지구 평균온난화 수준과 위험 지수 시나리오</div></div><span class="tag">2026–2100</span></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end"><label class="stat">SSP 시나리오<select id="longSsp" style="display:block;width:100%;margin-top:6px;background:#102d37;color:var(--text);border:1px solid var(--line);padding:8px;border-radius:7px"><option value="126">SSP1-2.6 · 저배출</option><option value="245" selected>SSP2-4.5 · 중간</option><option value="370">SSP3-7.0 · 고배출</option><option value="585">SSP5-8.5 · 매우 높은 배출</option></select></label><label class="stat">적응 투자 <b id="longAdaptValue">50%</b><input id="longAdapt" type="range" min="0" max="100" value="50" style="display:block;width:170px"></label><button class="action primary" id="runLongHorizon" type="button">장기 전망 계산</button></div>
+ <div class="stat-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:12px"><div class="stat"><small>2041~2060 온난화 중앙값</small><b id="long2050">—</b></div><div class="stat"><small>2081~2100 온난화 중앙값</small><b id="long2100">—</b></div><div class="stat"><small>2081~2100 평가 범위</small><b id="longRange">—</b></div><div class="stat"><small>2100년 적응 반영 위험 지수</small><b id="longRisk">—</b></div></div>
+ <div id="longHorizonChart" style="margin-top:12px;background:#091e27;border:1px solid var(--line);border-radius:10px;padding:12px;min-height:220px"></div>
+ <div class="notice"><strong>전망 자료의 구분:</strong> 2026년 시작점은 WMO가 발표한 2026년 1~9월 전 지구 평균온난화 약 1.47°C를 참고값으로 사용합니다. 2026~2050년의 지역 기후는 위 CMIP6 고해상도 API가 제공하는 기간까지만 모델 자료로 확인할 수 있습니다. 2050년 이후의 연도별 곡선은 IPCC AR6가 평가한 2041~2060 및 2081~2100 전 지구 평균온난화 중앙값을 연결한 시나리오 보간입니다. 이는 특정 국가의 2100년 기온·강수량을 직접 예측한 값이 아닙니다. 지역별 장기 수치 예측을 완성하려면 2100년까지 제공되는 원자료 CMIP6 다중모델 앙상블과 지역 다운스케일링이 필요합니다.</div>
+ <div class="sub" style="margin-top:8px">출처: <a href="https://wmo.int/media/press-release/state-of-climate-2026-gives-new-meaning-phrase-charts" target="_blank" rel="noopener" style="color:var(--mint)">WMO 2026 기후 현황</a> · <a href="https://www.ipcc.ch/report/ar6/wg1/chapter/summary-for-policymakers/" target="_blank" rel="noopener" style="color:var(--mint)">IPCC AR6 WGI Summary for Policymakers, Table SPM.1</a>. 온난화는 1850~1900년 대비 전 지구 평균 지표기온 변화이며, 단일 연도 값이 아닌 20년 평균 기간의 평가값입니다.</div>
+</section>
+
+<section class="panel" id="scenarioLab" style="margin-top:14px">
+ <div class="panel-head"><div><h2>7개 영역 통합 시뮬레이터</h2><div class="sub">기후위험 → 인구 이동 → 지역경제 → 기업 운영 → 정책 대응</div></div><span class="tag">시나리오 실험실</span></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
+  <label class="stat">① 기후 시나리오<select id="sspSelect" style="display:block;width:100%;margin-top:8px;background:#102d37;color:var(--text);border:1px solid var(--line);padding:8px;border-radius:7px"><option value="1">SSP1-2.6 · 저배출</option><option value="2" selected>SSP2-4.5 · 중간</option><option value="3">SSP3-7.0 · 고배출</option><option value="5">SSP5-8.5 · 매우 높은 배출</option></select><small>CMIP6 정식 자료가 아닌 시나리오 유형별 가정 계수</small></label>
+  <label class="stat">② 분석 연도<select id="yearSelect" style="display:block;width:100%;margin-top:8px;background:#102d37;color:var(--text);border:1px solid var(--line);padding:8px;border-radius:7px"><option>2030</option><option selected>2050</option><option>2080</option><option>2100</option></select><small>기준 연도 2020년 대비 변화</small></label>
+  <label class="stat">③ 적응 투자 수준 <b id="adaptValue">50%</b><input id="adaptSlider" type="range" min="0" max="100" value="50" style="display:block;width:100%;margin-top:8px"><small>방재·인프라·조기경보 투자 가정</small></label>
+  <label class="stat">④ 사회 회복력 <b id="resilienceValue">50%</b><input id="resilienceSlider" type="range" min="0" max="100" value="50" style="display:block;width:100%;margin-top:8px"><small>보건·복지·주거·대응 역량 가정</small></label>
+  <label class="stat">⑤ 경제 구조<select id="sectorSelect" style="display:block;width:100%;margin-top:8px;background:#102d37;color:var(--text);border:1px solid var(--line);padding:8px;border-radius:7px"><option value="agri">농업 중심</option><option value="industry" selected>제조업 중심</option><option value="service">서비스업 중심</option></select><small>산업별 민감도 가정</small></label>
+  <label class="stat">⑥ 공급망 취약도 <b id="supplyValue">50%</b><input id="supplySlider" type="range" min="0" max="100" value="50" style="display:block;width:100%;margin-top:8px"><small>원자재·물류·에너지 의존도 가정</small></label>
+ </div>
+ <div class="actions" style="margin-top:13px"><button class="action primary" id="runScenario" type="button">⑦ 통합 시나리오 계산</button><button class="action" id="resetScenario" type="button">초기화</button></div>
+ <div class="stat-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:14px">
+  <div class="stat"><small>기후 위험 지수</small><b id="outHazard">—</b></div><div class="stat"><small>추가 이주 압력 지수</small><b id="outMigration">—</b></div><div class="stat"><small>지역경제 생산 지수</small><b id="outGdp">—</b></div><div class="stat"><small>기업 영업이익률 변화</small><b id="outMargin">—</b></div><div class="stat"><small>공급망 차질 지수</small><b id="outSupply">—</b></div><div class="stat"><small>적응 투자 효과</small><b id="outAdapt">—</b></div>
+ </div>
+ <div class="notice" style="margin-top:12px"><strong>모델의 한계:</strong> 이 계산기는 SSP별 온난화 강도와 산업·사회 민감도를 단순화한 교육용 가정 모델이다. 위험 지수와 이주 압력은 실제 피해 인원이나 실제 국내·국제 이주 예측치가 아니며, GDP·기업 이익도 실제 국가통계나 기업 재무제표가 아니다. ERA5 과거 관측·재분석 자료와 연결된 미래 전망값이 아니다. 정식 예측에는 CMIP6/ISIMIP, 인구·경제 통계, 지역별 노출도 및 검증된 함수가 필요하다.</div>
+</section>
+<div class="notice"><strong>해석상 주의:</strong> 지도에는 실제 지리 타일과 ERA5 재분석 자료를 사용하지만, 24개 좌표는 세계 전역을 대표하는 정밀 격자망이 아닙니다. 표본 지점의 단순 평균은 전 지구 평균기온이 아닙니다. ERA5는 관측 자체가 아니라 관측과 수치예보 모델을 결합한 재분석 자료입니다. 현재 단계에서는 기온만 제공하며, 기후 위험도·이주량·GDP 영향·미래 예측을 계산했다고 주장하지 않습니다.</div>
+<footer class="footer"><span>CLIMATE × ECONOMY · 한국어 인터페이스</span><span>GitHub Pages 정적 프론트엔드 · 데이터 API 직접 조회</span></footer>
+</div><div class="toast" id="toast" role="status"></div>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const migrationCorridors=[
+{origin:'멕시코',destination:'미국',from:[-99.1332,19.4326],to:[-77.0369,38.9072],migrants:11279561},
+{origin:'아프가니스탄',destination:'이란',from:[69.2075,34.5553],to:[51.3890,35.6892],migrants:3752317},
+{origin:'시리아',destination:'튀르키예',from:[36.2765,33.5138],to:[32.8597,39.9334],migrants:3563983},
+{origin:'러시아',destination:'우크라이나',from:[37.6173,55.7558],to:[30.5234,50.4501],migrants:3375095},
+{origin:'인도',destination:'아랍에미리트',from:[77.2090,28.6139],to:[54.3773,24.4539],migrants:3248545},
+{origin:'인도',destination:'미국',from:[77.2090,28.6139],to:[-77.0369,38.9072],migrants:3165238},
+{origin:'베네수엘라',destination:'콜롬비아',from:[-66.9036,10.4806],to:[-74.0721,4.7110],migrants:2904873},
+{origin:'우크라이나',destination:'러시아',from:[30.5234,50.4501],to:[37.6173,55.7558],migrants:2872612},
+{origin:'중국',destination:'미국',from:[116.4074,39.9042],to:[-77.0369,38.9072],migrants:2488775},
+{origin:'방글라데시',destination:'사우디아라비아',from:[90.4125,23.8103],to:[46.6753,24.7136],migrants:2400000},
+{origin:'방글라데시',destination:'인도',from:[90.4125,23.8103],to:[77.2090,28.6139],migrants:2293959},
+{origin:'필리핀',destination:'미국',from:[120.9842,14.5995],to:[-77.0369,38.9072],migrants:2200000},
+{origin:'예멘',destination:'사우디아라비아',from:[44.2067,15.3694],to:[46.6753,24.7136],migrants:2100000},
+{origin:'인도',destination:'사우디아라비아',from:[77.2090,28.6139],to:[46.6753,24.7136],migrants:2050000},
+{origin:'파키스탄',destination:'사우디아라비아',from:[73.0479,33.6844],to:[46.6753,24.7136],migrants:2000000},
+{origin:'아프가니스탄',destination:'파키스탄',from:[69.2075,34.5553],to:[73.0479,33.6844],migrants:1900000},
+{origin:'폴란드',destination:'독일',from:[21.0122,52.2297],to:[13.4050,52.5200],migrants:1900000},
+{origin:'부르키나파소',destination:'코트디부아르',from:[-1.5197,12.3714],to:[-5.5471,7.5399],migrants:1850000},
+{origin:'인도네시아',destination:'말레이시아',from:[106.8456,-6.2088],to:[101.6869,3.1390],migrants:1750000},
+{origin:'미얀마',destination:'태국',from:[96.1951,16.8661],to:[100.5018,13.7563],migrants:1700000}
+];;
+const points=[
+{name:'밴쿠버',lat:49.2827,lon:-123.1207},{name:'뉴욕',lat:40.7128,lon:-74.0060},{name:'멕시코시티',lat:19.4326,lon:-99.1332},{name:'상파울루',lat:-23.5505,lon:-46.6333},
+{name:'런던',lat:51.5072,lon:-0.1276},{name:'파리',lat:48.8566,lon:2.3522},{name:'카이로',lat:30.0444,lon:31.2357},{name:'라고스',lat:6.5244,lon:3.3792},
+{name:'나이로비',lat:-1.2921,lon:36.8219},{name:'케이프타운',lat:-33.9249,lon:18.4241},{name:'모스크바',lat:55.7558,lon:37.6173},{name:'델리',lat:28.6139,lon:77.2090},
+{name:'다카',lat:23.8103,lon:90.4125},{name:'방콕',lat:13.7563,lon:100.5018},{name:'베이징',lat:39.9042,lon:116.4074},{name:'도쿄',lat:35.6762,lon:139.6503},
+{name:'서울',lat:37.5665,lon:126.9780},{name:'자카르타',lat:-6.2088,lon:106.8456},{name:'싱가포르',lat:1.3521,lon:103.8198},{name:'시드니',lat:-33.8688,lon:151.2093},
+{name:'멜버른',lat:-37.8136,lon:144.9631},{name:'오클랜드',lat:-36.8509,lon:174.7645},{name:'리마',lat:-12.0464,lon:-77.0428},{name:'리야드',lat:24.7136,lon:46.6753}
+];
+const BASE_START='1991-01-01',BASE_END='2020-12-31';
+const now=new Date();const last=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()-2,1));
+const minIndex=0,maxIndex=(last.getUTCFullYear()-1940)*12+last.getUTCMonth();
+let selectedIndex=maxIndex,selectedPoint=0,playing=false,playTimer=null,map=null,baseline=null,monthCache=new Map(),features=[],requestSeq=0;
+function dateFromIndex(i){return new Date(Date.UTC(1940,0+i,1));}
+function dateKey(i){const d=dateFromIndex(i);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0');}
+function fmtDate(i){const d=dateFromIndex(i);return d.getUTCFullYear()+'년 '+(d.getUTCMonth()+1)+'월';}
+function monthRange(i){const d=dateFromIndex(i),y=d.getUTCFullYear(),m=d.getUTCMonth();const start=y+'-'+String(m+1).padStart(2,'0')+'-01';const end=new Date(Date.UTC(y,m+1,0)).toISOString().slice(0,10);return [start,end];}
+function setStatus(s,err){$('connectionStatus').textContent=(err?'● ':'● ')+s;$('connectionStatus').style.color=err?'#ff9b8d':'#68e0c0';$('connectionStatus').style.borderColor=err?'#8a5149':'#35645b';}
+function notify(s){const el=$('toast');el.textContent=s;el.style.display='block';clearTimeout(notify.timer);notify.timer=setTimeout(()=>el.style.display='none',2200);}
+function apiUrl(start,end){const lats=points.map(p=>p.lat).join(','),lons=points.map(p=>p.lon).join(',');return 'https://archive-api.open-meteo.com/v1/archive?latitude='+encodeURIComponent(lats)+'&longitude='+encodeURIComponent(lons)+'&start_date='+start+'&end_date='+end+'&daily=temperature_2m_mean&timezone=UTC&temperature_unit=celsius&models=era5';}
+async function fetchJson(url){
+let lastError;
+for(let attempt=0;attempt<4;attempt++){
+try{
+const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),45000);
+let r;try{r=await fetch(url,{signal:controller.signal});}finally{clearTimeout(timeout);}
+if(r.ok)return await r.json();
+const retryable=[429,500,502,503,504].includes(r.status);
+if(!retryable||attempt===3)throw new Error('자료 서버 응답 '+r.status);
+const retryAfter=Number(r.headers.get('Retry-After'));
+const waitMs=Number.isFinite(retryAfter)&&retryAfter>0?Math.min(retryAfter*1000,30000):1500*Math.pow(2,attempt);
+setStatus('자료 서버 혼잡 · 재시도 '+(attempt+1)+'/3');await new Promise(resolve=>setTimeout(resolve,waitMs));
+}catch(e){lastError=e;if(e&&e.name==='AbortError'&&attempt<3){await new Promise(resolve=>setTimeout(resolve,1500*Math.pow(2,attempt)));continue;}if(attempt===3||!String(e&&e.message||'').includes('Failed to fetch'))throw e;}
+}
+throw lastError||new Error('자료 요청 재시도 실패');
+}
+function asLocations(json){return Array.isArray(json)?json:[json];}
+function monthlyClimatology(locations){return locations.map(loc=>{const sums=Array(12).fill(0),counts=Array(12).fill(0);const times=loc.daily&&loc.daily.time||[],vals=loc.daily&&loc.daily.temperature_2m_mean||[];for(let i=0;i<times.length;i++){if(vals[i]===null||!Number.isFinite(vals[i]))continue;const m=Number(times[i].slice(5,7))-1;sums[m]+=vals[i];counts[m]++;}return sums.map((v,m)=>counts[m]?v/counts[m]:null);});}
+async function loadBaseline(){const cacheKey='ce_era5_baseline_v1';try{const saved=localStorage.getItem(cacheKey);if(saved){const parsed=JSON.parse(saved);if(parsed.length===points.length)return parsed;}}catch(e){}$('dataState').textContent='평년값 계산';$('dataCoverage').textContent='1991~2020년 ERA5 일자료 수집 중';const json=await fetchJson(apiUrl(BASE_START,BASE_END));const result=monthlyClimatology(asLocations(json));if(result.length!==points.length)throw new Error('평년 자료의 위치 수가 일치하지 않습니다.');baseline=result;try{localStorage.setItem(cacheKey,JSON.stringify(result));}catch(e){}return result;}
+function setSourceData(data){if(!map||!map.getSource('era5-points'))return;const fc={type:'FeatureCollection',features:data.map((d,i)=>({type:'Feature',geometry:{type:'Point',coordinates:[points[i].lon,points[i].lat]},properties:{index:i,name:points[i].name,temp:d.temp,normal:d.normal,anomaly:d.anomaly}}))};map.getSource('era5-points').setData(fc);features=data;}
+function updatePointPanel(){const p=features[selectedPoint];if(!p){$('placeName').textContent='자료 없음';$('pointTemp').textContent='—';$('pointMeta').textContent='선택 월의 자료가 없습니다.';$('pointNormal').textContent='—';$('pointAnomaly').textContent='—';return;}$('placeName').textContent=points[selectedPoint].name;$('pointTemp').textContent=p.temp.toFixed(1)+'°C';$('pointMeta').textContent=fmtDate(selectedIndex)+' · ERA5 일평균 기온의 월평균';$('pointNormal').textContent=p.normal===null?'—':p.normal.toFixed(1)+'°C';$('pointAnomaly').textContent=p.anomaly===null?'—':(p.anomaly>0?'+':'')+p.anomaly.toFixed(1)+'°C';}
+async function loadMonth(i){const seq=++requestSeq;selectedIndex=Math.max(minIndex,Math.min(maxIndex,i));$('monthSlider').value=selectedIndex;$('dateLabel').textContent=fmtDate(selectedIndex);$('dataState').textContent='조회 중';$('dataCoverage').textContent=dateKey(selectedIndex)+' ERA5 일자료 요청';setStatus('ERA5 자료 조회 중');const key=dateKey(selectedIndex);let data=monthCache.get(key);if(!data){try{const saved=sessionStorage.getItem('ce_era5_'+key);if(saved)data=JSON.parse(saved);}catch(e){}}
+if(!data){const [start,end]=monthRange(selectedIndex);const json=await fetchJson(apiUrl(start,end));const locations=asLocations(json);if(locations.length!==points.length)throw new Error('선택 월 자료의 위치 수가 일치하지 않습니다.');data=locations.map((loc,j)=>{const vals=loc.daily&&loc.daily.temperature_2m_mean||[];const valid=vals.filter(v=>Number.isFinite(v));const temp=valid.length?valid.reduce((a,b)=>a+b,0)/valid.length:null;const normal=baseline[j][dateFromIndex(selectedIndex).getUTCMonth()];return {temp,normal,anomaly:temp!==null&&normal!==null?temp-normal:null};});monthCache.set(key,data);try{sessionStorage.setItem('ce_era5_'+key,JSON.stringify(data));}catch(e){}}
+if(seq!==requestSeq)return;setSourceData(data);const valid=data.filter(x=>x.temp!==null),withAnomaly=valid.filter(x=>x.anomaly!==null);if(!valid.length)throw new Error('이 달의 유효한 기온 자료가 없습니다.');const avg=valid.reduce((s,x)=>s+x.temp,0)/valid.length,anom=withAnomaly.length?withAnomaly.reduce((s,x)=>s+x.anomaly,0)/withAnomaly.length:null;$('meanTemp').textContent=avg.toFixed(1)+'°C';$('meanAnomaly').textContent=anom===null?'—':(anom>0?'+':'')+anom.toFixed(2)+'°C';$('dataState').textContent='정상 수신';$('dataCoverage').textContent=valid.length+'/'+points.length+'개 표본 지점';$('mapCaption').textContent=fmtDate(selectedIndex)+' · ERA5 월평균 기온 편차 · 표본 지점 '+valid.length+'/'+points.length;setStatus('실제 ERA5 자료 연결됨');updatePointPanel();}
+function initMap(){if(typeof maplibregl==='undefined')throw new Error('지도 라이브러리를 불러오지 못했습니다.');map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',center:[15,18],zoom:1.15,minZoom:1,maxZoom:8,attributionControl:true});map.addControl(new maplibregl.NavigationControl({showCompass:true}),'top-right');map.on('load',()=>{map.addSource('era5-points',{type:'geojson',data:{type:'FeatureCollection',features:[]}});map.addLayer({id:'era5-points-circle',type:'circle',source:'era5-points',paint:{'circle-radius':['interpolate',['linear'],['zoom'],1,5,5,11],'circle-color':['case',['==',['get','anomaly'],null],'#71858a',['interpolate',['linear'],['get','anomaly'],-5,'#2166ac',-2,'#67a9cf',0,'#f7f7f7',2,'#fdae61',5,'#d7191c']],'circle-stroke-width':1.5,'circle-stroke-color':'#10232a','circle-opacity':0.9}});
+function buildCurvedRoute(from,to,index){
+const rad=Math.PI/180,lat1=from[1]*rad,lat2=to[1]*rad,lon1=from[0]*rad;
+let dLon=(to[0]-from[0])*rad;while(dLon>Math.PI)dLon-=2*Math.PI;while(dLon< -Math.PI)dLon+=2*Math.PI;
+const angular=Math.acos(Math.max(-1,Math.min(1,Math.sin(lat1)*Math.sin(lat2)+Math.cos(lat1)*Math.cos(lat2)*Math.cos(dLon))));
+const steps=Math.max(32,Math.min(96,Math.round(angular*35))),coords=[];
+for(let i=0;i<=steps;i++){
+ const t=i/steps,A=Math.sin((1-t)*angular)/Math.max(1e-9,Math.sin(angular)),B=Math.sin(t*angular)/Math.max(1e-9,Math.sin(angular));
+ const x=A*Math.cos(lat1)*Math.cos(lon1)+B*Math.cos(lat2)*Math.cos(lon1+dLon);
+ const y=A*Math.cos(lat1)*Math.sin(lon1)+B*Math.cos(lat2)*Math.sin(lon1+dLon);
+ const z=A*Math.sin(lat1)+B*Math.sin(lat2),lat=Math.atan2(z,Math.sqrt(x*x+y*y))/rad;
+ let lon=Math.atan2(y,x)/rad;if(i===0)lon=from[0];if(i===steps)lon=to[0];
+ const lane=((index%7)-3)*0.42*Math.sin(Math.PI*t);
+ const bearing=Math.atan2(Math.sin(dLon)*Math.cos(lat2),Math.cos(lat1)*Math.sin(lat2)-Math.sin(lat1)*Math.cos(lat2)*Math.cos(dLon));
+ coords.push([lon-lane*Math.sin(bearing)/Math.max(0.25,Math.cos(lat*rad))*0.72,lat+lane*Math.cos(bearing)*0.72]);
+}
+return splitAntimeridian(coords);
+}
+function splitAntimeridian(coords){
+ const normalize=lon=>((lon+180)%360+360)%360-180;
+ const parts=[];let current=[[normalize(coords[0][0]),coords[0][1]]];
+ for(let i=1;i<coords.length;i++){
+  const prev=coords[i-1],next=coords[i],prevLon=normalize(prev[0]),nextLon=normalize(next[0]);
+  let adjusted=nextLon,diff=nextLon-prevLon;
+  if(diff>180)adjusted-=360;else if(diff< -180)adjusted+=360;
+  if(adjusted>180||adjusted< -180){
+   const boundary=adjusted>180?180:-180,t=(boundary-prevLon)/(adjusted-prevLon);
+   const crossLat=prev[1]+(next[1]-prev[1])*t;
+   current.push([boundary,crossLat]);if(current.length>1)parts.push(current);
+   current=[[-boundary,crossLat],[nextLon,next[1]]];
+  }else current.push([nextLon,next[1]]);
+ }
+ if(current.length>1)parts.push(current);
+ return parts;
+}
+const flowFeatures=migrationCorridors.flatMap((f,i)=>buildCurvedRoute(f.from,f.to,i).map((coords,partIndex)=>({type:'Feature',geometry:{type:'LineString',coordinates:coords},properties:{...f,index:i,partIndex}})));
+const nodeFeatures=migrationCorridors.flatMap((f,i)=>[
+{type:'Feature',geometry:{type:'Point',coordinates:f.from},properties:{country:f.origin,role:'출발',index:i}},
+{type:'Feature',geometry:{type:'Point',coordinates:f.to},properties:{country:f.destination,role:'도착',index:i}}
+]);
+map.addSource('migration-corridors',{type:'geojson',lineMetrics:true,data:{type:'FeatureCollection',features:flowFeatures}});
+map.addSource('migration-nodes',{type:'geojson',data:{type:'FeatureCollection',features:nodeFeatures}});
+map.addLayer({id:'migration-corridor-lines',type:'line',source:'migration-corridors',layout:{'line-cap':'round','line-join':'round'},paint:{'line-gradient':['interpolate',['linear'],['line-progress'],0,'#42d8c0',0.5,'#8be6db',1,'#ffb36b'],'line-width':['interpolate',['linear'],['get','migrants'],1500000,1.4,4000000,3.1,12000000,5.5],'line-opacity':0.82}});
+map.addLayer({id:'migration-corridor-arrows',type:'symbol',source:'migration-corridors',layout:{'symbol-placement':'line','symbol-spacing':170,'text-field':'➤','text-font':['Noto Sans Regular'],'text-size':['interpolate',['linear'],['zoom'],1,11,4,16],'text-rotation-alignment':'map','text-keep-upright':true,'text-allow-overlap':false,'text-ignore-placement':false},paint:{'text-color':'#fff2d8','text-halo-color':'#102b32','text-halo-width':1.8}});
+map.addLayer({id:'migration-origin-dots',type:'circle',source:'migration-nodes',filter:['==',['get','role'],'출발'],paint:{'circle-radius':['interpolate',['linear'],['zoom'],1,3,5,6],'circle-color':'#45d8c3','circle-stroke-color':'#09252d','circle-stroke-width':1.5}});
+map.addLayer({id:'migration-destination-dots',type:'circle',source:'migration-nodes',filter:['==',['get','role'],'도착'],paint:{'circle-radius':['interpolate',['linear'],['zoom'],1,3.5,5,7],'circle-color':'#ffb36b','circle-stroke-color':'#09252d','circle-stroke-width':1.5}});
+map.on('click','migration-corridor-lines',e=>{const p=e.features&&e.features[0]&&e.features[0].properties;if(!p)return;const n=(Number(p.migrants)/1000000).toFixed(2);new maplibregl.Popup({closeButton:true}).setLngLat(e.lngLat).setHTML('<strong>'+p.origin+' → '+p.destination+'</strong><br>국제이주민 재고 약 '+n+'백만 명<br><small>2024년 기준 누적 재고의 근사치이며, 실제 이동 경로나 월별 신규 이동량이 아닙니다.</small>').addTo(map);});
+map.on('mouseenter','migration-corridor-lines',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','migration-corridor-lines',()=>map.getCanvas().style.cursor='');
+
+map.on('click','era5-points-circle',e=>{if(!e.features||!e.features.length)return;selectedPoint=Number(e.features[0].properties.index);updatePointPanel();});map.on('mouseenter','era5-points-circle',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','era5-points-circle',()=>map.getCanvas().style.cursor='');if(features.length)setSourceData(features);});map.on('error',e=>{if(e&&e.error)console.warn('지도 타일 오류:',e.error.message);});}
+
+function runIntegratedScenario(){
+ const ssp=Number($('sspSelect').value),year=Number($('yearSelect').value),adapt=Number($('adaptSlider').value)/100,resilience=Number($('resilienceSlider').value)/100,supply=Number($('supplySlider').value)/100,sector=$('sectorSelect').value;
+ const horizon=(year-2020)/30,forcing={1:0.75,2:1.0,3:1.35,5:1.65}[ssp],warming=forcing*horizon;
+ const sectorSensitivity={agri:1.35,industry:1.0,service:0.72}[sector];
+ const hazard=Math.max(0,Math.min(100,22+warming*22*sectorSensitivity*(1-adapt*.48)));
+ const migration=Math.max(0,Math.min(100,12+warming*17*(1-resilience*.55)*(1-adapt*.25)));
+ const supplyRisk=Math.max(0,Math.min(100,10+warming*13*sectorSensitivity*supply*(1-adapt*.35)));
+ const gdpLoss=(warming*2.2*sectorSensitivity*(1-adapt*.52)*(1-resilience*.25))+(supplyRisk*.035);
+ const gdp=Math.max(60,100-gdpLoss);
+ const marginChange=-(warming*1.4*sectorSensitivity*(1-adapt*.42)+supplyRisk*.045);
+ const avoided=warming*22*sectorSensitivity*adapt*.48;
+ $('outHazard').textContent=hazard.toFixed(1)+'/100';
+ $('outMigration').textContent=migration.toFixed(1)+'/100';
+ $('outGdp').textContent=gdp.toFixed(1)+' (기준=100)';
+ $('outMargin').textContent=(marginChange>0?'+':'')+marginChange.toFixed(1)+'%p';
+ $('outSupply').textContent=supplyRisk.toFixed(1)+'/100';
+ $('outAdapt').textContent='위험 '+avoided.toFixed(1)+'p 완화';
+ $('adaptValue').textContent=Math.round(adapt*100)+'%';$('resilienceValue').textContent=Math.round(resilience*100)+'%';$('supplyValue').textContent=Math.round(supply*100)+'%';
+}
+['sspSelect','yearSelect','sectorSelect','adaptSlider','resilienceSlider','supplySlider'].forEach(id=>$(id).addEventListener('input',runIntegratedScenario));
+$('runScenario').addEventListener('click',()=>{runIntegratedScenario();notify('선택한 가정으로 통합 시나리오를 계산했습니다.');});
+$('resetScenario').addEventListener('click',()=>{$('sspSelect').value='2';$('yearSelect').value='2050';$('sectorSelect').value='industry';$('adaptSlider').value=50;$('resilienceSlider').value=50;$('supplySlider').value=50;runIntegratedScenario();});
+runIntegratedScenario();
+
+$('migrationToggle').addEventListener('click',()=>{if(!map||!map.getLayer('migration-corridor-lines'))return;const visible=map.getLayoutProperty('migration-corridor-lines','visibility')!=='none';const next=visible?'none':'visible';['migration-corridor-lines','migration-corridor-arrows','migration-origin-dots','migration-destination-dots'].forEach(id=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility',next);});$('migrationToggle').textContent=visible?'↗ 이주 화살표 꺼짐':'↗ 이주 화살표 켜짐';$('migrationToggle').setAttribute('aria-pressed',String(!visible));});
+$('migrationList').innerHTML=migrationCorridors.slice(0,5).map((f,i)=>'<div class="list-row"><b>'+(i+1)+'. '+f.origin+' → '+f.destination+'</b><span>'+(f.migrants/1000000).toFixed(2)+'백만 명</span></div>').join('')+'<div class="list-row"><b>표시 경로</b><span>'+migrationCorridors.length+'개</span></div>';
+$('monthSlider').min=minIndex;$('monthSlider').max=maxIndex;$('monthSlider').value=selectedIndex;$('endLabel').textContent=fmtDate(maxIndex);
+let debounce=null;$('monthSlider').addEventListener('input',()=>{requestSeq++;selectedIndex=+$('monthSlider').value;$('dateLabel').textContent=fmtDate(selectedIndex);clearTimeout(debounce);debounce=setTimeout(()=>loadMonth(selectedIndex).catch(showError),450);});
+$('prevBtn').addEventListener('click',()=>loadMonth(selectedIndex-1).catch(showError));$('nextBtn').addEventListener('click',()=>loadMonth(selectedIndex+1).catch(showError));
+$('playBtn').addEventListener('click',()=>{playing=!playing;$('playBtn').textContent=playing?'Ⅱ 일시정지':'▶ 재생';if(playing){playTimer=setInterval(()=>{if(selectedIndex>=maxIndex){playing=false;clearInterval(playTimer);$('playBtn').textContent='▶ 재생';return;}loadMonth(selectedIndex+1).catch(showError);},2200);}else clearInterval(playTimer);});
+function showError(e){console.error(e);$('dataState').textContent='자료 오류';$('dataCoverage').textContent=e&&e.message?e.message:'알 수 없는 오류';$('dataCoverage').classList.add('error');setStatus('데이터 연결 오류',true);$('mapCaption').textContent='자료를 불러오지 못했습니다. 잠시 후 다시 시도하세요.';notify('데이터 오류: '+(e&&e.message?e.message:'요청 실패'));}
+async function start(){try{initMap();baseline=await loadBaseline();await loadMonth(selectedIndex);}catch(e){showError(e);}}
+start();
+})();
+</script>
+<script type="module" src="./systems.js"></script>
+<script type="module" src="./advanced.js"></script>
+</body></html>
