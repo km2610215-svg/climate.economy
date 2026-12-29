@@ -19,36 +19,57 @@ async function wb(code,indicator){
 async function climate(place,model){
  const url=new URL("https://climate-api.open-meteo.com/v1/climate");
  url.search=new URLSearchParams({latitude:place.lat,longitude:place.lon,start_date:"1995-01-01",end_date:"2050-12-31",models:model,daily:"temperature_2m_mean,temperature_2m_max,precipitation_sum"}).toString();
- const response=await fetch(url);if(!response.ok)throw new Error("CMIP6 API HTTP "+response.status);
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),30000);
+ let response;
+ try{response=await fetch(url,{signal:controller.signal});}finally{clearTimeout(timeout);}
+ if(!response.ok)throw new Error("CMIP6 API HTTP "+response.status);
  const data=await response.json();if(!data.daily?.time)throw new Error("CMIP6 일별 자료를 받지 못했습니다.");
- const d=data.daily,groups=new Map();
+ const d=data.daily,groups=new Map(),hasMax=Array.isArray(d.temperature_2m_max)&&d.temperature_2m_max.some(Number.isFinite);
  for(let i=0;i<d.time.length;i++){
-  const year=Number(d.time[i].slice(0,4));if(!groups.has(year))groups.set(year,{t:[],hot:0,rain:0,days:0});
+  const year=Number(d.time[i].slice(0,4));
+  if(!groups.has(year))groups.set(year,{days:0,t:[],hot:0,hotCount:0,rain:0,rainCount:0});
   const g=groups.get(year),t=d.temperature_2m_mean?.[i],mx=d.temperature_2m_max?.[i],p=d.precipitation_sum?.[i];
-  if(Number.isFinite(t))g.t.push(t);if(Number.isFinite(mx)?mx>=30:(Number.isFinite(t)&&t>=30))g.hot++;
-  if(Number.isFinite(p)){g.rain+=p;g.days++;}
+  g.days++;
+  if(Number.isFinite(t))g.t.push(t);
+  const heatValue=hasMax?mx:t;
+  if(Number.isFinite(heatValue)){g.hotCount++;if(heatValue>=30)g.hot++;}
+  if(Number.isFinite(p)){g.rain+=p;g.rainCount++;}
  }
- const period=(a,b)=>{const list=[...groups.entries()].filter(([y])=>y>=a&&y<=b).map(([y,g])=>g);
-  const temps=list.flatMap(g=>g.t),years=list.length;
-  return {temp:temps.length?temps.reduce((x,y)=>x+y,0)/temps.length:null,hot:years?list.reduce((s,g)=>s+g.hot,0)/years:null,rain:years?list.reduce((s,g)=>s+g.rain,0)/years:null,years};
+ const period=(a,b)=>{
+  const complete=[...groups.entries()].filter(([y,g])=>{
+   if(y<a||y>b)return false;
+   const expected=Math.round((Date.UTC(y+1,0,1)-Date.UTC(y,0,1))/86400000);
+   return g.days>=expected*.9&&g.t.length>=expected*.9&&g.rainCount>=expected*.9&&g.hotCount>=expected*.9;
+  }).map(([y,g])=>({year:y,temp:g.t.reduce((s,v)=>s+v,0)/g.t.length,hot:g.hot,rain:g.rain}));
+  const years=complete.length;
+  return {temp:years?complete.reduce((s,g)=>s+g.temp,0)/years:null,hot:years?complete.reduce((s,g)=>s+g.hot,0)/years:null,rain:years?complete.reduce((s,g)=>s+g.rain,0)/years:null,years};
  };
  const base=period(1995,2014),future=period(2031,2050);
- if(!base.years||!future.years||base.temp===null||future.temp===null)throw new Error("기준/미래기간의 모델 자료가 충분하지 않습니다.");
- return {base,future,deltaTemp:future.temp-base.temp,deltaRain:(future.rain/base.rain-1)*100,model,heatMetric:"일 최고기온 30°C 초과일(모델 미제공 시 일평균기온 30°C 초과일 대체)"};
+ if(base.years<18||future.years<18||base.temp===null||future.temp===null||!base.rain)throw new Error("기준/미래기간의 완전한 연도 자료가 부족합니다 (기준 "+base.years+"년, 미래 "+future.years+"년).");
+ return {base,future,deltaTemp:future.temp-base.temp,deltaRain:(future.rain/base.rain-1)*100,model,heatMetric:hasMax?"일 최고기온 30°C 초과일":"일평균기온 30°C 초과일 (최고기온 변수 미제공)"};
 }
 
 const networkCountries={KOR:{name:"대한민국",x:79,y:43,food:42,trade:72},USA:{name:"미국",x:19,y:29,food:18,trade:26},CHN:{name:"중국",x:69,y:38,food:28,trade:38},IND:{name:"인도",x:61,y:55,food:32,trade:24},JPN:{name:"일본",x:84,y:50,food:34,trade:37},DEU:{name:"독일",x:47,y:25,food:21,trade:88},BRA:{name:"브라질",x:31,y:72,food:15,trade:33},AUS:{name:"호주",x:88,y:78,food:19,trade:45},ZAF:{name:"남아공",x:50,y:79,food:36,trade:58},NGA:{name:"나이지리아",x:43,y:57,food:48,trade:31}};
 const networkEdges=[["USA","CHN",.82],["CHN","KOR",.78],["CHN","JPN",.72],["KOR","JPN",.68],["DEU","USA",.62],["DEU","CHN",.66],["IND","CHN",.57],["BRA","CHN",.63],["AUS","CHN",.61],["ZAF","DEU",.42],["NGA","DEU",.35],["IND","DEU",.39],["USA","DEU",.54],["AUS","JPN",.48],["BRA","USA",.41]];
 const ssp2100={"126":{mid:1.7,end:1.8,low:1.3,high:2.4},"245":{mid:2.0,end:2.7,low:2.1,high:3.5},"370":{mid:2.1,end:3.6,low:2.8,high:4.6},"585":{mid:2.4,end:4.4,low:3.3,high:5.7}};
 function networkCalc(){
- const origin=$("networkOrigin").value,shock=val("networkShock")/100,score={};
- Object.entries(networkCountries).forEach(([k,v])=>score[k]=Math.min(100,v.food*.34+v.trade*.18+18));
- score[origin]=Math.min(100,score[origin]+shock*62);
- for(let pass=0;pass<3;pass++){networkEdges.forEach(([a,b,w])=>{if(a===origin)score[b]=Math.min(100,score[b]+shock*w*networkCountries[a].trade*.38);if(b===origin)score[a]=Math.min(100,score[a]+shock*w*networkCountries[b].trade*.24);if(pass>0){score[b]=Math.min(100,score[b]+score[a]*w*.075);score[a]=Math.min(100,score[a]+score[b]*w*.035);}});}
+ const origin=$("networkOrigin").value,shock=val("networkShock")/100,base={},delta={};
+ Object.entries(networkCountries).forEach(([k,v])=>{base[k]=Math.min(100,v.food*.34+v.trade*.18+18);delta[k]=0;});
+ delta[origin]=shock*62;
+ networkEdges.forEach(([a,b,w])=>{
+  if(a===origin)delta[b]+=shock*w*(networkCountries[a].trade/100)*38;
+  if(b===origin)delta[a]+=shock*w*(networkCountries[b].trade/100)*24;
+ });
+ for(let pass=0;pass<2;pass++){
+  const previous={...delta},next={...delta};
+  networkEdges.forEach(([a,b,w])=>{next[b]+=previous[a]*w*.075;next[a]+=previous[b]*w*.035;});
+  Object.keys(next).forEach(k=>delta[k]=Math.min(100,next[k]));
+ }
+ const score={};Object.keys(base).forEach(k=>score[k]=Math.min(100,base[k]+delta[k]));
  const entries=Object.entries(score),spill=entries.filter(([k])=>k!==origin),mean=spill.reduce((s,x)=>s+x[1],0)/spill.length,high=spill.filter(x=>x[1]>=55).length,total=entries.reduce((s,x)=>s+x[1],0)/entries.length,W=760,H=260;
  const lines=networkEdges.map(([a,b,w])=>{const A=networkCountries[a],B=networkCountries[b];return '<line x1="'+A.x/100*W+'" y1="'+A.y/100*H+'" x2="'+B.x/100*W+'" y2="'+B.y/100*H+'" stroke="#6c9b9a" stroke-opacity="'+(.25+w*.45)+'" stroke-width="'+(1+w*2)+'"><title>'+A.name+' ↔ '+B.name+' · 가정 연결 가중치 '+w+'</title></line>';}).join("");
  const nodes=Object.entries(networkCountries).map(([k,v])=>{const s=score[k],r=7+s*.13,fill=s>=65?"#ff7474":s>=45?"#ffad69":"#68e0c0";return '<g><circle cx="'+v.x/100*W+'" cy="'+v.y/100*H+'" r="'+r+'" fill="'+fill+'" stroke="#e8f2f1" stroke-width="1.3"/><text x="'+v.x/100*W+'" y="'+(v.y/100*H-12)+'" text-anchor="middle" fill="#e8f2f1" font-size="12">'+v.name+'</text><text x="'+v.x/100*W+'" y="'+(v.y/100*H+4)+'" text-anchor="middle" fill="#071820" font-size="9" font-weight="700">'+Math.round(s)+'</text></g>';}).join("");
- $("networkGraph").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="국가 간 가정 연결과 위험 점수" style="width:100%;height:auto;max-height:300px">'+lines+nodes+'</svg><div class="sub">원형 크기·색상은 위험 점수, 선 굵기는 가정 연결 가중치. 실제 무역액 기반 네트워크 아님.</div>';
+ $("networkGraph").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="국가 간 가정 연결과 위험 점수" style="width:100%;height:auto;max-height:300px">'+lines+nodes+'</svg><div class="sub">원형 크기·색상은 위험 점수, 선 굵기는 가정 연결 가중치. 실제 양자간 무역액 기반 네트워크가 아니며, 각 단계는 이전 단계 점수로 동시에 계산합니다.</div>';
  show("networkDirect",number(score[origin])+"/100");show("networkSpillover",number(mean)+"/100");show("networkHigh",high+"개국");show("networkTotal",number(total)+"/100");show("networkStatus",networkCountries[origin].name+" 충격의 3단계 모형 파급효과");
 }
 function aiRiskAnalysis(){
@@ -64,7 +85,7 @@ function aiRiskAnalysis(){
  show("aiOverall",overall+"/100 · "+band);show("aiClimate",number(climateScore)+"/100");show("aiFood",number(food)+"/100");show("aiSupply",number(supply)+"/100");show("aiBusiness",number(business)+"/100");
  $("aiDrivers").innerHTML=drivers.map(x=>'<div class="list-row"><b>'+x[0]+'</b><span>'+number(x[1])+'/100</span></div>').join("");
  $("aiRecommendations").innerHTML=rec.map((s,i)=>'<div class="list-row"><b>'+(i+1)+'. '+s+'</b></div>').join("");
- show("aiStatus",places[$("aiCountry").value].name+" · 설명 가능한 규칙 기반 분석 완료");
+ show("aiStatus",places[$("aiCountry").value].name+" · 규칙 기반 위험 진단 완료");
 }
 function interpolate(a,b,t){return a+(b-a)*t;}
 function longHorizon(){
@@ -92,7 +113,7 @@ async function load(){
   show("advYield",state.stats.yield?number(state.stats.yield.value)+" kg/ha ("+state.stats.yield.year+")":"자료 없음");
   show("advAgShare",state.stats.agShare?number(state.stats.agShare.value)+"% ("+state.stats.agShare.year+")":"자료 없음");
   show("advFoodIndex",state.stats.foodIndex?number(state.stats.foodIndex.value)+" ("+state.stats.foodIndex.year+")":"자료 없음");
-  show("advFoodImport",state.stats.foodImport?number(state.stats.foodImport.value)+"% ("+state.stats.foodImport.year+")":"자료 없음");
+  show("advFoodImport",state.stats.foodImport?number(state.stats.foodImport.value)+"% ("+state.stats.foodImport.year+")":"자료 없음");$("advFoodImport").title="식품 수입액이 전체 상품 수입액에서 차지하는 비율입니다. 국내 식량 공급의 수입 의존도와는 다른 지표이며, 위험 계산에는 사용자 입력 가정을 사용합니다.";
   show("advTrade",state.stats.trade?number(state.stats.trade.value)+"% ("+state.stats.trade.year+")":"자료 없음");
   $("advHeatBase").textContent=number(state.climate.base.hot);$("advHeatBase").title=state.climate.heatMetric;
   $("advHeatFuture").textContent=number(state.climate.future.hot);$("advHeatFuture").title=state.climate.heatMetric;
@@ -109,8 +130,8 @@ function calculateAll(){
  const rainStress=c?Math.max(0,-c.deltaRain):0;
  const climateStress=Math.min(100,heatDelta*1.2+rainStress*.35);
  const sensitivity=val("cropSensitivity")/100,depend=val("foodImportDependence")/100;
- const observedImport=state.stats.foodImport?.value;
- const importFactor=observedImport===undefined?depend:Math.max(depend,Math.min(1,observedImport/100));
+ 
+ const importFactor=depend;
  state.foodRisk=Math.min(100,climateStress*sensitivity+importFactor*35);
  show("foodRiskResult",number(state.foodRisk)+"/100");
  const revenue=Math.max(1,val("companyRevenue")),energy=val("energyShare")/100,downtime=val("downtimeShare")/100;
@@ -133,13 +154,13 @@ function runPolicy(){
  const carbonCost=revenue*energy*(tax/200)*.35;
  const adaptCost=revenue*adapt,subsidyCost=revenue*subsidy*.3,reliefCost=revenue*shock*relief;
  const damageAfter=shock*(1-Math.min(.75,adapt*3+relief*.25));
- const after=revenue*(.12-damageAfter-energy*.25)-carbonCost-adaptCost+reliefCost;
+ const after=revenue*(.12-damageAfter-energy*.25)-carbonCost-adaptCost-subsidyCost-reliefCost;
  const foodAfter=Math.max(0,state.foodRisk*(1-Math.min(.65,adapt*1.5+subsidy*.8)));
  const supplyAfter=Math.max(0,state.supplyRisk*(1-Math.min(.65,adapt*1.2+relief*.25)));
  show("policyProfitBefore",number(before));show("policyProfitAfter",number(after));
  show("policyFoodRisk",number(foodAfter)+"/100");show("policySupplyRisk",number(supplyAfter)+"/100");
- show("policyCost",number(adaptCost+subsidyCost+reliefCost));
- state.policyCost=adaptCost+subsidyCost+reliefCost;
+ show("policyCost",number(carbonCost+adaptCost+subsidyCost+reliefCost));
+ state.policyCost=carbonCost+adaptCost+subsidyCost+reliefCost;
 }
 function updateLabels(){
  [["cropSensitivity","cropSensitivityValue","%"],["foodImportDependence","foodImportValue","%"],["energyShare","energyShareValue","%"],["downtimeShare","downtimeValue","%"],["supplierConcentration","supplierValue","%"],["substitutionCapacity","substitutionValue","%"],["carbonTax","carbonTaxValue",""],["adaptInvest","adaptInvestValue","%"],["farmSupport","farmSupportValue","%"],["reliefSupport","reliefValue","%"]].forEach(([id,out,suffix])=>show(out,val(id)+suffix));
@@ -152,4 +173,3 @@ function reset(){
 $("loadAdvanced").addEventListener("click",load);
 $("runPolicy").addEventListener("click",runPolicy);
 $("resetPolicy").addEventListener("click",reset);
-load();
