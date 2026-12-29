@@ -173,4 +173,3 @@ function reset(){
 $("loadAdvanced").addEventListener("click",load);
 $("runPolicy").addEventListener("click",runPolicy);
 $("resetPolicy").addEventListener("click",reset);
-load();
