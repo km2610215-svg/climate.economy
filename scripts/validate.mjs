@@ -35,10 +35,12 @@ assert.ok(advanced.includes("-carbonCost-adaptCost-subsidyCost-reliefCost"),"pol
 assert.ok(advanced.includes("show(\"policyCost\",number(carbonCost+adaptCost+subsidyCost+reliefCost))"),"displayed policy cost includes carbon costs");
 assert.ok(html.includes("규칙 기반 기후·경제 위험 진단"),"risk analysis is not mislabeled as AI");
 assert.ok(html.includes("국내 식량 공급의 수입 의존도와는 다른 지표"),"food import indicator limitation is disclosed");
+assert.ok(!systems.trimEnd().endsWith("load();"),"country archive data is not auto-requested on startup");
+assert.ok(!advanced.trimEnd().endsWith("load();"),"CMIP6 and World Bank data are not auto-requested on startup");
 console.log("Quality checks passed: JavaScript syntax, unique DOM ids, climate completeness, risk formulas, network propagation, policy accounting.");
 
 assert.ok(html.includes("const DATA_START='2015-01-01'"),"ERA5 preload begins in 2015");
-assert.ok(html.includes("const chunks=[];for(let i=0;i<points.length;i+=2)"),"ERA5 requests are grouped into two locations");
+assert.ok(html.includes("const chunks=[];for(let i=0;i<points.length;i+=3)"),"ERA5 requests are grouped into three locations and two time windows");
 assert.ok(html.includes("await new Promise(resolve=>setTimeout(resolve,65000))"),"ERA5 chunks are spaced to reduce rate-limit pressure");
 assert.ok(html.includes("ce_era5_all_2015_v1"),"preloaded ERA5 dataset is cached in the browser");
 assert.ok(html.includes("const key=dateKey(selectedIndex),data=monthCache.get(key)"),"timeline reads preloaded monthly cache");
