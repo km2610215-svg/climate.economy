@@ -34,7 +34,7 @@ assert.ok(advanced.includes("const previous={...delta},next={...delta}"),"networ
 assert.ok(advanced.includes("-carbonCost-adaptCost-subsidyCost-reliefCost"),"policy profit deducts all policy costs");
 assert.ok(advanced.includes("show(\"policyCost\",number(carbonCost+adaptCost+subsidyCost+reliefCost))"),"displayed policy cost includes carbon costs");
 assert.ok(html.includes("규칙 기반 기후·경제 위험 진단"),"risk analysis is not mislabeled as AI");
-assert.ok(html.includes("국내 식량 공급의 수입 의존도와는 다른 지표"),"food import indicator limitation is disclosed");
+assert.ok(advanced.includes("국내 식량 공급의 수입 의존도와는 다른 지표"),"food import indicator limitation is disclosed");
 assert.ok(!systems.trimEnd().endsWith("load();"),"country archive data is not auto-requested on startup");
 assert.ok(!advanced.trimEnd().endsWith("load();"),"CMIP6 and World Bank data are not auto-requested on startup");
 console.log("Quality checks passed: JavaScript syntax, unique DOM ids, climate completeness, risk formulas, network propagation, policy accounting.");
