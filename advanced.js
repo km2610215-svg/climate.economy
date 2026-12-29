@@ -159,7 +159,7 @@ function runPolicy(){
  const supplyAfter=Math.max(0,state.supplyRisk*(1-Math.min(.65,adapt*1.2+relief*.25)));
  show("policyProfitBefore",number(before));show("policyProfitAfter",number(after));
  show("policyFoodRisk",number(foodAfter)+"/100");show("policySupplyRisk",number(supplyAfter)+"/100");
- show("policyCost",number(adaptCost+subsidyCost+reliefCost));
+ show("policyCost",number(carbonCost+adaptCost+subsidyCost+reliefCost));
  state.policyCost=carbonCost+adaptCost+subsidyCost+reliefCost;
 }
 function updateLabels(){
