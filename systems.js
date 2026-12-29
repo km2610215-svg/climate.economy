@@ -90,4 +90,3 @@ async function load(){
  finally{$("loadSystems").disabled=false;}
 }
 $("loadSystems").addEventListener("click",load);
-load();
